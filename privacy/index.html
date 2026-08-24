@@ -14,7 +14,7 @@
   <main>
     <p class="kicker"><a href="/" style="border-bottom: none; color: inherit;">Filuma</a></p>
     <h1 class="hearth-title" style="font-size: 36px;">Privacy Policy</h1>
-    <p class="meta" style="margin-top: 10px;">Effective July 18, 2026 · applies to Filuma for iOS and iPadOS</p>
+    <p class="meta" style="margin-top: 10px;">Effective August 23, 2026 · applies to Filuma for iOS and iPadOS</p>
 
     <div class="card">
       <h2>The short version</h2>
@@ -30,13 +30,18 @@
       Your tasks, schedule, work sessions, blocked times, and settings are stored
       in a local database on your device. This data is shared only with Filuma's
       own widgets on the same device, and it is included in your device backups
-      according to your iOS backup settings. Filuma never transmits it to us or
-      to any third party.
+      according to your iOS backup settings. Filuma never transmits this data to
+      us. If you choose a calendar export, the scheduled work blocks you author
+      are sent directly from your device to the Apple or Google calendar account
+      you selected.
     </p>
     <p>
-      Settings includes an "Export my data" button that writes everything Filuma
-      knows to a plain JSON file. That file is created on your device and goes
-      only where you choose to send it.
+      Settings includes an "Export my data" button that writes your tasks,
+      scheduled blocks, work sessions, reminders, recurring-task templates,
+      blocked times, planning preferences, and integration choices to a plain
+      JSON file. OAuth credentials, calendar sync cursors, and imported copies
+      of calendar events are deliberately excluded. The file is created on your
+      device and goes only where you choose to send it.
     </p>
 
     <h2>Voice capture</h2>
@@ -93,10 +98,15 @@
 
     <h2>Retention and deletion</h2>
     <p>
-      Everything lives on your device, so you are always in control. Deleting a
-      task deletes it; disconnecting a calendar integration removes what it
-      imported; deleting the app deletes all of Filuma's data. There is nothing
-      held anywhere else that we could retain.
+      Filuma's app database lives on your device, so you remain in control.
+      Deleting a task deletes it, and disconnecting a calendar integration
+      removes its imported copies from Filuma. Deleting the app removes its local
+      app data according to iOS behavior; device backups remain subject to your
+      Apple backup settings. OAuth credentials stored by iOS in the Keychain may
+      survive an uninstall. To remove those credentials, disconnect Google
+      Calendar in Filuma before deleting the app, or revoke Filuma from your
+      Google account permissions. Calendar events previously exported to an
+      Apple or Google calendar remain in that account until you remove them.
     </p>
 
     <h2>Children</h2>
