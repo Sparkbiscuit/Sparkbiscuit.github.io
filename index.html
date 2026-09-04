@@ -3,46 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Filuma — a time-aware task manager</title>
-  <meta name="description" content="Filuma splits big tasks into manageable blocks and weaves them into the real free time you have before the deadline.">
+  <title>Sparkbiscuit — Filuma and Meds Ahead</title>
+  <meta name="description" content="Two quiet iOS apps from Sparkbiscuit: Filuma plans tasks into real time. Meds Ahead keeps medication supply in view.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main>
-    <p class="kicker">Sparkbiscuit</p>
-    <h1 class="hearth-title">Filuma</h1>
-    <p class="tagline">
-      A time-aware task manager for iPhone and iPad. Big tasks don't get done in
-      one heroic sitting — Filuma splits the work into manageable blocks and
-      weaves them into the real free time you have before the deadline, around
-      your sleep, your classes and meetings, and a daily focus limit if you set one.
-    </p>
-    <p>
-      <a href="https://apps.apple.com/app/filuma/id6792247549">Get Filuma on the App Store</a>
-    </p>
-
-    <div class="card">
-      <h2>Support</h2>
-      <p>
-        Questions, bug reports, and ideas are all welcome. Write to
-        <a href="mailto:nick@christoforakis.com">nick@christoforakis.com</a>
-        and you'll hear back from a human.
-      </p>
-      <p class="meta">Filuma stores your data on your device. See the
-        <a href="/privacy/">privacy policy</a> for the full picture.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="rule"></div>
-    <nav>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="mailto:nick@christoforakis.com">Support</a>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="mark" href="/">Sparkbiscuit</a>
+      <div class="links">
+        <a href="/filuma/">Filuma</a>
+        <a href="/meds/">Meds Ahead</a>
+      </div>
     </nav>
-    <p style="margin-top: 14px;">Filuma · woven with care</p>
+
+    <header class="studio-hero">
+      <p class="kicker">Sparkbiscuit</p>
+      <h1>Two apps for the day you already have.</h1>
+      <p class="lead">Filuma makes time for the work in front of you. Meds Ahead keeps track of what to take, and what runs out next. Both stay on your iPhone.</p>
+    </header>
+
+    <section class="apps">
+      <a class="app-card" href="/filuma/">
+        <img src="/assets/filuma-card.jpg" alt="Filuma’s Right now screen">
+        <div>
+          <p class="kicker">Filuma</p>
+          <h2>What should I do now?</h2>
+          <p>A time-aware task manager. Capture work, and Filuma places it around sleep, class, and meetings.</p>
+          <p class="status">On the App Store · iPhone and iPad</p>
+        </div>
+      </a>
+      <a class="app-card meds" href="/meds/">
+        <img src="/assets/meds-card.jpg" alt="Meds Ahead supply forecast">
+        <div>
+          <p class="kicker" style="color: var(--meds-soft)">Meds Ahead</p>
+          <h2>Know what runs out next.</h2>
+          <p>Today’s doses, a medication list, and an explainable supply forecast. Records stay on the iPhone.</p>
+          <p class="status">In review · iPhone</p>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Sparkbiscuit · Nick Christoforakis</p>
+      <nav>
+        <a href="/filuma/">Filuma</a>
+        <a href="/privacy/">Filuma privacy</a>
+        <a href="/meds/">Meds Ahead</a>
+        <a href="/meds/privacy/">Meds privacy</a>
+        <a href="mailto:nick@christoforakis.com">Support</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

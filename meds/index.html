@@ -1,33 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy and support resources for Meds Ahead, a private medication supply manager for iPhone.">
-  <title>Meds Ahead — Private medication organization</title>
-  <link rel="stylesheet" href="/meds/styles.css">
+  <title>Meds Ahead — Know what runs out next</title>
+  <meta name="description" content="A private iPhone medication supply manager. Today’s doses, label scanning, and explainable refill forecasts. Records stay on your device.">
+  <link rel="canonical" href="https://sparkbiscuit.me/meds/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .kicker, .btn.meds { color: var(--meds-soft); }
+    .btn.meds { color: #07181c; }
+    .hero-art { display: none; }
+    @media (min-width: 900px) {
+      .hero { min-height: auto; }
+      .hero-copy { min-height: auto; justify-content: flex-start; padding: 96px 0 24px; }
+      .hero-copy .inner { width: min(640px, 100%); }
+      .hero::after { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Sparkbiscuit</p>
-    <h1>Your medication routine, made clearer.</h1>
-    <p class="meta">Meds Ahead for iPhone · local-first by design</p>
-
-    <section class="summary">
-      <h2>Private from the start</h2>
-      <p>Meds Ahead helps you scan medication labels, confirm the details, follow your schedule, log doses, and understand when your supply may run low. Medication information stays on your iPhone.</p>
-    </section>
-
-    <h2>Resources</h2>
-    <p><a href="/meds/privacy/">Read the privacy policy</a></p>
-    <p><a href="/meds/support/">Get support</a></p>
-  </main>
-  <footer>
-    <nav>
-      <a href="/meds/privacy/">Privacy</a>
-      <a href="/meds/support/">Support</a>
-      <a href="/">Sparkbiscuit home</a>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="mark" href="/">Sparkbiscuit</a>
+      <div class="links">
+        <a href="/meds/privacy/">Privacy</a>
+        <a href="/meds/support/">Support</a>
+      </div>
     </nav>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <div class="inner">
+        <p class="kicker">Meds Ahead · iPhone</p>
+        <h1>Know what runs out next.</h1>
+        <p class="lead" style="margin-top:16px">Today’s doses, a medication list you can keep, and a supply forecast you can explain. Scan a label on the iPhone, review every field, then save. Records stay on the device.</p>
+        <p class="muted" style="margin-top:14px;font-weight:700">In review on the App Store</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap features">
+    <article class="feature">
+      <div class="copy">
+        <p class="kicker">Today</p>
+        <h3>What’s due, and what you took.</h3>
+        <p class="muted" style="margin-top:12px;max-width:32rem">See the day’s routine. Log a taken or skipped dose. The record is the source of truth, not a streak.</p>
+      </div>
+      <div class="phone"><img src="/meds/assets/today.jpg" alt="Meds Ahead Today"></div>
+    </article>
+    <article class="feature reverse">
+      <div class="copy">
+        <p class="kicker">Supply</p>
+        <h3>Which medication needs attention.</h3>
+        <p class="muted" style="margin-top:12px;max-width:32rem">Counts and estimated run-out dates, updated when you log a dose, add a refill, or correct inventory. The forecast is explainable — not a black box.</p>
+      </div>
+      <div class="phone"><img src="/meds/assets/supply.jpg" alt="Meds Ahead supply"></div>
+    </article>
+    <article class="feature">
+      <div class="copy">
+        <p class="kicker">Library</p>
+        <h3>A list you can keep up with.</h3>
+        <p class="muted" style="margin-top:12px;max-width:32rem">Names, strengths, and schedules in one place. Label scanning happens on the iPhone. Nothing is saved until you confirm it.</p>
+      </div>
+      <div class="phone"><img src="/meds/assets/medications.jpg" alt="Meds Ahead medications"></div>
+    </article>
+  </section>
+
+  <section class="wrap close">
+    <p class="kicker">Private from the start</p>
+    <h2>No account. No tracking. On your iPhone.</h2>
+    <p class="lead" style="margin-top:14px">Meds Ahead is an organization tool, not a medical service. Confirm medication decisions with a pharmacist or clinician.</p>
+    <div class="actions">
+      <a class="ghost" href="/meds/privacy/">Privacy policy</a>
+      <a class="ghost" href="/meds/support/">Support</a>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Meds Ahead · Sparkbiscuit</p>
+      <nav>
+        <a href="/">Sparkbiscuit</a>
+        <a href="/meds/privacy/">Privacy</a>
+        <a href="/meds/support/">Support</a>
+        <a href="mailto:nick@christoforakis.com">Contact</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
