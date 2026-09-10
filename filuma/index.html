@@ -2,51 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Filuma — Work, with room to breathe.</title>
   <meta name="description" content="Give your work a little room. Filuma schedules tasks around your day, brings the next step into focus, and turns time spent into a Weave.">
   <link rel="canonical" href="https://sparkbiscuit.me/filuma/">
   <meta property="og:title" content="Filuma — Work, with room to breathe.">
-  <meta property="og:description" content="A task manager that makes time. Explore the upcoming Filuma 1.4 update for iPhone and iPad.">
+  <meta property="og:description" content="A task manager that makes time. Make room for your work with Filuma for iPhone and iPad.">
   <meta property="og:image" content="https://sparkbiscuit.me/filuma/assets/hero-wide-1.4.png">
   <meta property="og:image:alt" content="Filuma. Work, with room to breathe. A glowing thread crosses a mountain sunset.">
   <meta property="og:url" content="https://sparkbiscuit.me/filuma/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/experience.css">
+  <script type="module" src="/motion.js"></script>
   <script src="/filuma/tour.js" defer></script>
   <script type="module" src="/filuma/plan-demo.js"></script>
 </head>
-<body class="studio-page filuma-page">
+<body class="studio-page experience-page filuma-page">
   <a class="skip" href="#main">Skip to content</a>
-  <nav class="studio-nav shell" aria-label="Main navigation">
-    <a class="studio-mark" href="/">Sparkbiscuit</a>
-    <div class="nav-links"><a href="#how">The app</a><a class="desktop-link" href="/privacy/">Privacy</a><a href="https://apps.apple.com/app/filuma/id6792247549">App Store ↗</a></div>
-  </nav>
   <main id="main">
-    <div class="campaign-figure filuma-campaign" id="top">
-      <picture><source media="(max-width: 640px)" srcset="/filuma/assets/hero-square-1.4.png"><img src="/filuma/assets/hero-wide-1.4.png" width="1672" height="941" alt="Filuma. Work, with room to breathe. An ember thread crosses a mountain sunset." fetchpriority="high"></picture>
-    </div>
-    <header class="filuma-intro shell">
-      <h1>Your work,<br>with a little room.</h1>
-      <div class="intro-copy">
-        <p>Some things take time. Filuma helps you find it. Capture what needs doing, make space around your day, and begin with one next step.</p>
-        <div class="action-row"><a class="action" href="https://apps.apple.com/app/filuma/id6792247549">Get on the App Store <span aria-hidden="true">↗</span></a><a class="text-link" href="#how">Take a look <span aria-hidden="true">↓</span></a></div>
-        <p class="preview-note">For iPhone and iPad. Screens below preview the upcoming 1.4 update.</p>
+    <section class="hero-journey" id="top" aria-labelledby="filuma-title">
+      <div class="landscape-sticky" aria-hidden="true">
+        <landscape-scene><img class="landscape-fallback" src="/assets/landscape.svg" alt="" fetchpriority="high"></landscape-scene>
       </div>
-    </header>
+      <header class="hero-opening">
+        <div class="hero-heading">
+          <p class="hero-brand"><svg class="brand-symbol" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 20C9 20 7 5 14 5S18 23 25 22 27 10 34 8"/></svg>Filuma</p>
+          <h1 id="filuma-title">Work, with room<br>to breathe.</h1>
+          <p>A task manager that makes time.</p>
+        </div>
+        <svg class="hero-thread" aria-hidden="true"></svg>
+        <a class="scroll-cue" href="#a-little-room">Follow the thread <span class="sr-only">— scroll to discover Filuma</span></a>
+      </header>
+      <div class="hero-story" id="a-little-room">
+        <div class="shell">
+          <div><p class="eyebrow">A little space changes everything</p><h2>Your work.<br>Your day.<br>Room for both.</h2></div>
+          <div class="intro-copy">
+            <p>Some things take time. Filuma helps you find it. Capture what needs doing, make space around your day, and begin with one next step.</p>
+            <div class="action-row"><a class="action" href="https://apps.apple.com/app/filuma/id6792247549">Get on the App Store <span aria-hidden="true">↗</span></a></div>
+            <p class="availability">For iPhone and iPad. Free to get started.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="story-pair shell" id="how" aria-labelledby="today-title">
-      <figure class="story-figure">
+      <figure class="story-figure" data-drift="32">
         <div class="screen-stage"><img class="screen-image" src="/filuma/assets/focus-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma Today, showing the next task and upcoming work sessions"></div>
         <figcaption><span>Today</span><span>A place to begin.</span></figcaption>
       </figure>
-      <div class="story-copy">
-        <h2 id="today-title">Meet the day.<br>Find your next step.</h2>
+      <div class="story-copy" data-reveal>
+        <p class="eyebrow">Meet your Today</p><h2 id="today-title">Meet the day.<br>Find your next step.</h2>
         <p>The task in front of you, its first step, and a little sense of what comes next. Today brings your plan into the present.</p>
         <p>Start with a title, an estimate, and a deadline. Filuma turns the work into sessions that fit around your commitments.</p>
         <div class="action-row"><a class="text-link" href="#screens">Explore the screens <span aria-hidden="true">↓</span></a></div>
@@ -55,7 +63,7 @@
     </section>
     <section class="planning-story" id="try-the-plan" aria-labelledby="planning-title">
       <div class="shell">
-        <div class="planning-top"><h2 id="planning-title">Good work<br>has room to grow.</h2><p>A big task can become a few smaller sessions, spread across the days you have. A Safe Zone gives your plan a preferred finish before the deadline, with room to adjust when time is tight.</p></div>
+        <div class="planning-top" data-reveal><h2 id="planning-title">Good work<br>has room to grow.</h2><p>A big task can become a few smaller sessions, spread across the days you have. A Safe Zone gives your plan a preferred finish before the deadline, with room to adjust when time is tight.</p></div>
         <div class="plan-playground" hidden>
           <div class="playground-heading"><div><p class="small-copy">TRY A LITTLE WHAT-IF</p><h3>Life moves.<br>The plan can, too.</h3></div><p>Give yourself a day off. Add another hour of work. Watch the sessions find their place.</p></div>
           <div class="plan-controls"><label class="effort-control" for="demo-effort"><span>Work to make room for <output id="demo-hours" for="demo-effort">4 hours</output></span><input id="demo-effort" type="range" min="1" max="10" value="4" step="1"></label><label class="safe-control"><input id="demo-safe" type="checkbox" checked><span>Keep a one-day Safe Zone</span></label></div>
@@ -66,8 +74,8 @@
           <p class="demo-note">An illustration with one-hour sessions and room for two per day. In Filuma, your deadlines, busy times, sleep, and daily limits shape the plan.</p>
         </div>
         <div class="planning-screens">
-          <figure class="story-figure"><img class="screen-image" src="/filuma/assets/plan-1.4.png" width="1320" height="2868" loading="lazy" alt="Task preview showing Design project sessions distributed across days with a one-day Safe Zone"><figcaption><span>Your task, spaced out.</span><span>See when each session lands.</span></figcaption></figure>
-          <figure class="story-figure"><img class="screen-image" src="/filuma/assets/schedule-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma weekly schedule with task sessions placed across available days"><figcaption><span>The week, in view.</span><span>Work alongside the rest of life.</span></figcaption></figure>
+          <figure class="story-figure" data-drift="32"><img class="screen-image" src="/filuma/assets/plan-1.4.png" width="1320" height="2868" loading="lazy" alt="Task plan showing Design project sessions distributed across days with a one-day Safe Zone"><figcaption><span>Your task, spaced out.</span><span>See when each session lands.</span></figcaption></figure>
+          <figure class="story-figure" data-drift="32"><img class="screen-image" src="/filuma/assets/schedule-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma weekly schedule with task sessions placed across available days"><figcaption><span>The week, in view.</span><span>Work alongside the rest of life.</span></figcaption></figure>
         </div>
         <div class="planning-aside"><p>Choose a Safe Zone for a particular task, or use your default. Filuma can use that buffer when needed, while keeping the actual deadline in view.</p><a class="text-link" href="#screens">See the details <span aria-hidden="true">↓</span></a></div>
       </div>
@@ -75,12 +83,12 @@
     <section class="night-story" aria-label="Focus and reflection">
       <div class="shell">
         <article class="story-pair">
-          <div class="story-copy"><h2>Just this<br>moment.</h2><p>Open a focus session and settle into the first step. One task, a quiet timer, and permission to make a little progress.</p><p>Pause when you need to. The work you record becomes part of your story.</p></div>
-          <figure class="story-figure"><div class="screen-stage"><img class="screen-image" src="/filuma/assets/session-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma focus session with a simple timer inside a warm ember ring"></div><figcaption><span>Focus</span><span>A little time, well spent.</span></figcaption></figure>
+          <div class="story-copy" data-reveal><p class="eyebrow">A little focus</p><h2>Just this<br>moment.</h2><p>Open a focus session and settle into the first step. One task, a quiet timer, and permission to make a little progress.</p><p>Pause when you need to. The work you record becomes part of your story.</p></div>
+          <figure class="story-figure" data-drift="32"><div class="screen-stage focus-stage"><svg class="focus-orbit" viewBox="0 0 600 600" aria-hidden="true"><circle class="focus-orbit-track" cx="300" cy="300" r="245"/><circle class="focus-orbit-light" cx="300" cy="300" r="245" pathLength="1"/></svg><img class="screen-image" src="/filuma/assets/session-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma focus session with a simple timer inside a warm ember ring"></div><figcaption><span>Focus</span><span>A little time, well spent.</span></figcaption></figure>
         </article>
-        <article class="story-pair weave-story" id="weave">
-          <figure class="story-figure"><div class="screen-stage"><img class="screen-image" src="/filuma/assets/weave-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma Weave, with interlaced colored threads showing recorded focus sessions over two weeks"></div><figcaption><span>Weave</span><span>Your effort, over time.</span></figcaption></figure>
-          <div class="story-copy"><h2>Little by little,<br>a life takes shape.</h2><p>The time you spend becomes a Weave. Threads cross, days accumulate, and small beginnings become something you can see.</p><p>A record of showing up, with space between the strands.</p></div>
+        <article class="story-pair weave-story" id="weave"><svg class="weave-field" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-60 120 C240 50 270 590 520 400 S880 120 1260 180"/><path pathLength="1" d="M-60 165 C240 100 270 560 520 365 S880 170 1260 226"/><path pathLength="1" d="M-60 210 C240 150 270 530 520 330 S880 220 1260 272"/><path pathLength="1" d="M-60 255 C240 200 270 500 520 295 S880 270 1260 318"/><path pathLength="1" d="M-60 300 C240 250 270 470 520 260 S880 320 1260 364"/><path pathLength="1" d="M-60 345 C240 300 270 440 520 225 S880 370 1260 410"/><path pathLength="1" d="M-60 390 C240 350 270 410 520 190 S880 420 1260 456"/><path pathLength="1" d="M-60 435 C240 400 270 380 520 155 S880 470 1260 502"/></svg>
+          <figure class="story-figure" data-drift="32"><div class="screen-stage"><img class="screen-image" src="/filuma/assets/weave-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma Weave, with interlaced colored threads showing recorded focus sessions over two weeks"></div><figcaption><span>Weave</span><span>Your effort, over time.</span></figcaption></figure>
+          <div class="story-copy" data-reveal><p class="eyebrow">Your Weave</p><h2>Little by little,<br>a life takes shape.</h2><p>The time you spend becomes a Weave. Threads cross, days accumulate, and small beginnings become something you can see.</p><p>A record of showing up, with space between the strands.</p></div>
         </article>
       </div>
     </section>
@@ -101,8 +109,11 @@
       <div><p>Start with the thing on your mind. Filuma is free for up to three active tasks, with Filuma Pro available for more.</p><div class="action-row"><a class="action" href="https://apps.apple.com/app/filuma/id6792247549">Get on the App Store <span aria-hidden="true">↗</span></a><a class="text-link" href="/privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div></div>
     </section>
   </main>
-  <footer class="studio-footer">
-    <div class="shell"><div class="footer-top"><p class="footer-statement">Same intentions.<br>A richer tomorrow.</p><a class="text-link" href="/">Made by Sparkbiscuit <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><p>Filuma · Sparkbiscuit</p><nav aria-label="Footer"><a href="/">Sparkbiscuit</a><a href="https://apps.apple.com/app/filuma/id6792247549">App Store</a><a href="/privacy/">Privacy</a><a href="mailto:nick@christoforakis.com">Support</a></nav></div></div>
+  <footer class="site-colophon">
+    <div class="shell">
+      <div class="colophon-main"><p class="maker"><span>Made with care by</span>Nicholas Christoforakis</p><nav aria-label="Footer"><a href="/">Sparkbiscuit</a><a href="/meds/">Meds Ahead</a><a href="/privacy/">Privacy</a><a href="mailto:nick@christoforakis.com">Support ↗</a></nav></div>
+      <div class="colophon-bottom"><p>Filuma. Work, with room to breathe.</p><p>© 2026 Nicholas Christoforakis</p></div>
+    </div>
   </footer>
   <dialog class="screenshot-dialog" aria-labelledby="screenshot-title"><button class="dialog-close" type="button" aria-label="Close screenshot">Close ✕</button><img alt=""><p id="screenshot-title"></p><p class="image-error" hidden>The image could not load. You can open the original below.</p><div class="dialog-navigation"><button type="button" data-image-direction="-1" aria-label="Previous screenshot">←</button><span id="image-position"></span><button type="button" data-image-direction="1" aria-label="Next screenshot">→</button><a class="original-image" target="_blank" rel="noopener">Open original ↗</a></div></dialog>
 </body>

@@ -36,3 +36,54 @@
   --radius-screen: 1.75rem;
   --rule-fine: 1px;
 }
+
+/* Hearthlight / Daylight: native optical typography, warm dusk, soft cyan. */
+.experience-page, .document-page {
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-paper: oklch(97% .012 78);
+  --color-paper-deep: oklch(93% .018 75);
+  --color-ink: oklch(24% .018 48);
+  --color-muted: oklch(46% .02 48);
+  --color-accent: oklch(49% .14 43);
+  --color-accent-ink: oklch(98% .008 78);
+  --color-night: oklch(17% .017 48);
+  --color-night-soft: oklch(23% .021 48);
+  --color-light-ink: oklch(97% .013 78);
+  --color-light-muted: oklch(78% .022 65);
+  --color-ember: oklch(79% .135 58);
+  --color-thread-core: oklch(93% .084 70);
+  --color-sky-top: #151b28;
+  --color-sky-mid: #37313b;
+  --color-sky-horizon: #bc7755;
+  --color-sky-base: #eab182;
+  --color-dawn-top: #f1d6b6;
+  --color-dawn-mid: #f5d8ad;
+  --color-dawn-horizon: #f2ba7b;
+  --color-sun: #fff0c7;
+  --color-sun-halo: #ffc58c;
+  --color-terrain-shade: #111a21;
+  --color-hero-ink: #f9f3e9;
+  --color-hero-muted: #e1d1c7;
+  --color-hero-story: #29252b;
+  --color-white-soft: oklch(99% .004 78);
+  --color-clear: oklch(17% .017 48 / 0%);
+  --color-shadow: oklch(14% .02 48 / 14%);
+  --color-scrim: oklch(12% .015 48 / 86%);
+  --color-meds-paper: oklch(97% .013 204);
+  --color-meds-deep: oklch(91% .025 202);
+  --color-meds-ink: oklch(24% .032 216);
+  --color-meds-accent: oklch(43% .083 219);
+  --color-meds-muted: oklch(45% .032 215);
+  --color-meds-soft: oklch(78% .08 204);
+  --color-meds-night: oklch(23% .035 219);
+  --radius-surface: clamp(24px, 3.5vw, 48px);
+  --radius-screen: 2rem;
+  --radius-pill: 999px;
+  --space-section: clamp(5rem, 10vw, 10rem);
+  --text-display: clamp(3.25rem, 6.6vw, 6.25rem);
+  --text-section: clamp(2.65rem, 5vw, 4.8rem);
+  --text-lead: clamp(1.125rem, 1.6vw, 1.35rem);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-feedback: 180ms;
+}

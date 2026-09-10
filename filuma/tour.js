@@ -55,7 +55,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
     original.href = link.href;
-    title.textContent = `${link.dataset.screenshot} · ${appearance} appearance · Filuma 1.4 preview`;
+    title.textContent = `${link.dataset.screenshot} · ${appearance} appearance · Filuma 1.4`;
     dialog.querySelector('#image-position').textContent = `${selectedImage + 1} / ${links.length}`;
     previous.disabled = selectedImage === 0;
     next.disabled = selectedImage === links.length - 1;

@@ -1,0 +1,33 @@
+/* Shared reading surfaces for privacy and support. */
+@import url('/tokens.css');
+html { overflow-x: clip; color-scheme: light; background: #f8f5ef; }
+body.document-page { margin: 0; overflow-x: clip; min-height: 100vh; background: var(--color-paper); color: var(--color-ink); font: 400 17px/1.7 var(--font-body); -webkit-font-smoothing: antialiased; }
+.document-page.meds-document { --color-paper: var(--color-meds-paper); --color-paper-deep: var(--color-meds-deep); --color-ink: var(--color-meds-ink); --color-muted: var(--color-meds-muted); --color-accent: var(--color-meds-accent); }
+.document-page main, .document-page .policy { width: min(740px, calc(100% - 48px)); padding: 80px 0 64px; margin: auto; }
+.document-page h1, .document-page h2 { font-family: var(--font-display); font-style: normal; font-weight: 680; text-wrap: balance; overflow-wrap: anywhere; color: var(--color-ink); }
+.document-page h1 { font-size: clamp(2.8rem, 7vw, 4.75rem); letter-spacing: -.055em; line-height: 1.04; max-width: 15ch; margin: 20px 0; }
+.document-page h2 { font-size: 1.45rem; letter-spacing: -.028em; line-height: 1.25; margin: 44px 0 14px; }
+.document-page p, .document-page li { color: var(--color-muted); max-width: 68ch; margin: 0 0 16px; }
+.document-page .meta { font-size: .85rem; color: var(--color-muted); margin-top: 20px; }
+.document-page .eyebrow, .document-page .kicker { font-weight: 600; font-size: .9rem; text-transform: none; letter-spacing: -.01em; }
+.document-page a { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.document-page a:hover { text-decoration-thickness: 2px; }
+.document-page a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; border-radius: 3px; }
+.document-page .eyebrow a, .document-page .kicker a { display: inline-flex; align-items: center; min-height: 44px; }
+.document-page .summary, .document-page .notice, .document-page .card { border: 0; border-radius: 28px; background: var(--color-paper-deep); color: var(--color-ink); padding: 30px 32px; box-shadow: none; backdrop-filter: none; margin: 36px 0; }
+.document-page .summary h2, .document-page .notice h2, .document-page .card h2 { margin-top: 0; }
+.document-page .summary p:last-child, .document-page .notice p:last-child, .document-page .card p:last-child { margin-bottom: 0; }
+.document-page ul { padding-left: 24px; }
+.document-page li { margin-bottom: 12px; }
+.document-page li::marker { color: var(--color-accent); }
+.document-page footer, .document-page footer.site { width: min(740px, calc(100% - 48px)); margin: auto; padding: 0 0 48px; background: none; border: 0; color: var(--color-muted); font-size: .85rem; }
+.document-page footer .wrap { width: 100%; }
+.document-page footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; border: 0; padding-top: 8px; margin: 0; }
+.document-page footer nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-size: .85rem; text-decoration: none; color: var(--color-accent); }
+.document-page footer .document-maker { margin-top: 24px; font-size: .8rem; }
+@media (max-width: 520px) {
+  .document-page main, .document-page .policy { padding-top: 40px; width: calc(100% - 40px); }
+  .document-page h1 { font-size: 2.9rem; }
+  .document-page .summary, .document-page .notice, .document-page .card { padding: 24px; border-radius: 24px; }
+}
+@media (prefers-contrast: more) { .document-page { --color-muted: var(--color-ink); } }

@@ -2,73 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sparkbiscuit — Useful things. Room for living.</title>
-  <meta name="description" content="Thoughtful iOS apps by Nick Christoforakis. Filuma makes room for your work. Meds Ahead keeps medication supply in view.">
+  <meta name="description" content="Thoughtful iPhone and iPad apps by Nicholas Christoforakis. Filuma makes room for your work. Meds Ahead keeps medication supply in view.">
   <link rel="canonical" href="https://sparkbiscuit.me/">
   <meta property="og:title" content="Sparkbiscuit — Useful things. Room for living.">
-  <meta property="og:description" content="Meet Filuma and Meds Ahead. Two thoughtful apps for the day you already have.">
+  <meta property="og:description" content="Meet Filuma and Meds Ahead. Thoughtful apps by Nicholas Christoforakis.">
   <meta property="og:image" content="https://sparkbiscuit.me/filuma/assets/hero-wide-1.4.png">
   <meta property="og:image:alt" content="Filuma. Work, with room to breathe. A glowing thread crosses a mountain sunset.">
   <meta property="og:url" content="https://sparkbiscuit.me/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/experience.css">
+  <script type="module" src="/motion.js"></script>
 </head>
-<body class="studio-page">
+<body class="studio-page experience-page home-page">
   <a class="skip" href="#main">Skip to content</a>
-  <nav class="studio-nav shell" aria-label="Main navigation">
-    <a class="studio-mark" href="/" aria-current="page">Sparkbiscuit</a>
-    <div class="nav-links"><a href="/filuma/">Filuma</a><a href="/meds/">Meds Ahead</a><a class="desktop-link" href="mailto:nick@christoforakis.com">Say hello ↗</a></div>
-  </nav>
   <main id="main">
-    <header class="studio-intro shell">
+    <header class="home-intro shell">
+      <p class="studio-wordmark"><svg class="studio-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 0 2.6 8.8L24 12l-9.4 2.6L12 24l-3.2-9.4L0 12l8.8-3.2Z"/></svg>Sparkbiscuit</p>
       <h1>Useful things.<br>Room for living.</h1>
-      <p class="muted-copy">Thoughtful apps for the day you already have. A little less to keep in your head. A little more room for everything else.</p>
+      <p>Thoughtful apps for the day you already have. A little less to keep in your head. A little more room for everything else.</p>
     </header>
-    <figure class="campaign-figure shell">
-      <a class="campaign-link" href="/filuma/" aria-label="Explore Filuma">
-        <picture><source media="(max-width: 640px)" srcset="/filuma/assets/hero-square-1.4.png"><img src="/filuma/assets/hero-wide-1.4.png" width="1672" height="941" alt="Filuma. Work, with room to breathe. An ember thread crosses a mountain sunset." fetchpriority="high"></picture>
-      </a>
-      <figcaption class="campaign-caption"><p>Filuma · A task manager that makes time.</p><a class="text-link" href="/filuma/">Explore Filuma <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
-    <section class="studio-products shell" aria-label="Our apps">
-      <article class="product-intro">
-        <div class="product-copy">
-          <p class="product-name">Filuma · iPhone &amp; iPad</p>
-          <h2>A place for the work. Space for you.</h2>
-          <p>Give a task a deadline and a little context. Filuma finds time around your commitments, then brings the next step into view.</p>
-          <p class="small-copy">Available on the App Store. A first look at the 1.4 update is shown here.</p>
-          <div class="action-row"><a class="text-link" href="/filuma/">Explore the app <span aria-hidden="true">↗</span></a><a class="text-link" href="/filuma/#try-the-plan">Try a little what-if <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="screen-stage"><img class="screen-image" src="/assets/filuma-card-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma 1.4 Today view, with a task ready to start and the next sessions below"></div>
-      </article>
-      <article class="product-intro meds-intro">
-        <div class="screen-stage meds-stage"><img class="screen-image" src="/assets/meds-card.jpg" width="479" height="1040" loading="lazy" alt="Meds Ahead supply forecast showing upcoming medication refills"></div>
-        <div class="product-copy">
-          <p class="product-name">Meds Ahead · iPhone</p>
-          <h2>Know what runs out next.</h2>
-          <p>Today’s doses, a medication list, and an explainable supply forecast. Records stay on the iPhone.</p>
-          <p class="small-copy">Available on the App Store.</p>
-          <div class="action-row"><a class="text-link" href="/meds/">Explore Meds Ahead <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
+    <section class="home-filuma shell" aria-labelledby="home-filuma-title">
+      <landscape-scene aria-hidden="true"><img class="landscape-fallback" src="/assets/landscape.svg" alt="" fetchpriority="high"></landscape-scene>
+      <div class="home-filuma-copy">
+        <p class="eyebrow">Filuma · iPhone &amp; iPad</p>
+        <h2 id="home-filuma-title">A place for the work.<br>Space for you.</h2>
+        <p>Give your tasks a little time. Filuma finds it around your day.</p>
+      </div>
+      <figure class="home-filuma-screen" data-drift="24"><img src="/assets/filuma-card-1.4.png" width="1320" height="2868" alt="Filuma Today, with the next task ready to begin" loading="lazy"></figure>
+      <div class="home-product-links"><a class="action" href="/filuma/">Discover Filuma <span aria-hidden="true">↗</span></a><a class="text-link" href="/filuma/#try-the-plan">Try a little what-if <span aria-hidden="true">↗</span></a></div>
     </section>
-    <aside class="studio-note shell">
-      <p class="note-heading">Made with care,<br>by Nick Christoforakis.</p>
-      <p>Sparkbiscuit is a small home for useful software. These apps begin with everyday things worth making a little easier.</p>
-    </aside>
+    <section class="home-meds shell" aria-labelledby="home-meds-title">
+      <div class="home-meds-art" data-drift="32"><img src="/meds/assets/supply.jpg" width="479" height="1040" loading="lazy" alt="Meds Ahead showing medication counts and estimated run-out dates"></div>
+      <div class="product-copy" data-reveal>
+        <p class="eyebrow">Meds Ahead · iPhone</p>
+        <h2 id="home-meds-title">A little ahead.<br>A lot less to carry.</h2>
+        <p>Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.</p>
+        <div class="action-row"><a class="text-link" href="/meds/">Discover Meds Ahead <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="shell" aria-labelledby="maker-title"><div class="maker-note" data-reveal>
+      <p class="eyebrow">Small software. Everyday things.</p>
+      <h2 id="maker-title">Made with care.<br>By Nicholas Christoforakis.</h2>
+      <p>I make apps for the things that take up more room in our heads than they should. Sparkbiscuit is their home. I hope something here makes your day a little easier.</p>
+      <a class="text-link" href="mailto:nick@christoforakis.com">Say hello <span aria-hidden="true">↗</span></a>
+    </div></section>
   </main>
-  <footer class="studio-footer">
-    <div class="shell">
-      <div class="footer-top"><p class="footer-statement">A little more room.</p><a class="text-link" href="mailto:nick@christoforakis.com">Say hello <span aria-hidden="true">↗</span></a></div>
-      <div class="footer-bottom"><p>Sparkbiscuit · Nick Christoforakis</p><nav aria-label="Footer"><a href="/filuma/">Filuma</a><a href="/privacy/">Filuma privacy</a><a href="/meds/">Meds Ahead</a><a href="/meds/privacy/">Meds privacy</a><a href="mailto:nick@christoforakis.com">Support</a></nav></div>
-    </div>
-  </footer>
+  <footer class="site-colophon"><div class="shell">
+    <div class="colophon-main"><p class="maker"><span>A small home for useful software</span>Sparkbiscuit</p><nav aria-label="Footer"><a href="/filuma/">Filuma</a><a href="/meds/">Meds Ahead</a><a href="/privacy/">Filuma privacy</a><a href="/meds/privacy/">Meds privacy</a></nav></div>
+    <div class="colophon-bottom"><p>Useful things. Room for living.</p><p>© 2026 Nicholas Christoforakis</p></div>
+  </div></footer>
 </body>
 </html>
