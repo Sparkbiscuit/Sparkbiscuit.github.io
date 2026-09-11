@@ -26,6 +26,10 @@ library is needed to serve the site.
   - `data-scrub="start end"` sets `--progress` from the moment the element's top
     crosses `start` (a fraction of the viewport height) to the moment its center
     reaches `end`, so scrubbed motion finishes where it is seen.
+    - Add `center` (`data-scrub=".78 .4 center"`) to measure both points from the
+      element's center, so tall figures play while their text is being read.
+    - Progress eases toward the scroll position over a few frames, so mouse-wheel
+      steps still read as continuous motion.
   - `data-words` brightens a statement word by word. `data-reveal` fades content in once.
 - `landscape-art.mjs` draws the Filuma landscape as pure functions that return
   SVG, composed for the exact width and height it is shown at. Phones get a

@@ -31,14 +31,23 @@ document.querySelectorAll('[data-parallax]').forEach(element => {
   }, () => { offset = 0; element.style.removeProperty('--parallax'); });
 });
 
-// Progress from the moment an element's top crosses `start` (of the viewport height)
-// to the moment its center reaches `end`, so scrubbed motion finishes where it's seen.
+// data-scrub="start end" runs --progress from the element's top crossing `start` (a fraction of the viewport height)
+// to its center reaching `end`. Add "center" to measure both from the center, so tall figures play while they're read.
+// Progress eases toward the scroll position, so coarse wheel steps still read as continuous motion.
 document.querySelectorAll('[data-scrub]').forEach(element => {
-  const [start = .92, end = .5] = element.dataset.scrub.split(/\s+/).filter(Boolean).map(Number);
-  on(element, (rect, vh) => {
-    const progress = clamp((vh * start - rect.top) / (vh * (start - end) + rect.height / 2));
-    element.style.setProperty('--progress', progress.toFixed(4));
-  }, () => element.style.removeProperty('--progress'));
+  const tokens = element.dataset.scrub.split(/\s+/).filter(Boolean);
+  const [start = .92, end = .5] = tokens.filter(token => !Number.isNaN(Number(token))).map(Number);
+  const fromCenter = tokens.includes('center');
+  let shown = null;
+  on(element, (rect, vh, blend) => {
+    const target = fromCenter
+      ? clamp((vh * start - (rect.top + rect.height / 2)) / (vh * (start - end)))
+      : clamp((vh * start - rect.top) / (vh * (start - end) + rect.height / 2));
+    shown = shown === null ? target : shown + (target - shown) * blend;
+    if (Math.abs(target - shown) < .0015) shown = target;
+    element.style.setProperty('--progress', shown.toFixed(4));
+    return shown !== target;
+  }, () => { shown = null; element.style.removeProperty('--progress'); });
 });
 
 // A statement that brightens word by word as it's read.
@@ -92,15 +101,23 @@ document.querySelectorAll('landscape-scene[data-rise]').forEach(scene => {
 });
 
 let frame = 0;
+let last = 0;
 function request() {
   if (!frame) frame = requestAnimationFrame(run);
 }
-function run() {
+function run(now) {
   frame = 0;
   if (reduce.matches) return;
   const vh = innerHeight;
+  // A frame-rate independent easing step: the same feel at 60Hz and 120Hz.
+  const blend = 1 - .78 ** (clamp(last ? now - last : 16.7, 1, 64) / 16.7);
   const measured = [...active].map(element => [element, element.getBoundingClientRect()]);
-  measured.forEach(([element, rect]) => effects.get(element).update(rect, vh));
+  let settling = false;
+  measured.forEach(([element, rect]) => {
+    if (effects.get(element).update(rect, vh, blend)) settling = true;
+  });
+  last = settling ? now : 0;
+  if (settling) request();
 }
 
 addEventListener('scroll', request, { passive: true });

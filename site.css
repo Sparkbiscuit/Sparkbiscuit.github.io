@@ -293,6 +293,8 @@ html:has(> body.meds-page) { background: #f3f7f8; }
 .meds-hero-art { position: relative; display: grid; place-items: center; min-height: clamp(520px, 58vw, 720px); }
 .meds-hero-art .screen { position: relative; z-index: 2; width: clamp(230px, 21vw, 290px); rotate: calc(-6deg + var(--progress, 0) * 10deg); translate: 0 calc(var(--progress, 0) * -60px); box-shadow: 0 2px 6px rgb(20 50 65 / .08), 0 40px 80px -30px rgb(20 50 65 / .45); }
 .supply-rings { position: absolute; z-index: 1; width: min(118%, 660px); max-width: none; aspect-ratio: 1; rotate: calc(-18deg + var(--progress, 0) * 60deg); overflow: visible; }
+/* The hero's turning rings and phone get their own layers, so the spin is composited instead of repainted. */
+.meds-hero-art .supply-rings, .meds-hero-art .screen { will-change: transform, rotate, translate; }
 .supply-rings circle { fill: none; stroke-width: 6; stroke-linecap: round; }
 .rings-track { stroke: #d5e4ea; }
 .rings-track-warm { stroke: #f5e2d2; }
