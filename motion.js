@@ -1,150 +1,124 @@
+// One scroll engine for every page: the Filuma sunrise, parallax on boxed elements, reveals, and scrubbed progress.
+// Each frame measures every active element first, then writes; only transform and opacity change on scroll.
 import './landscape.js';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
+const root = document.documentElement;
+
+const effects = new Map();
+const active = new Set();
+const watcher = new IntersectionObserver(entries => {
+  entries.forEach(entry => (entry.isIntersecting ? active.add(entry.target) : active.delete(entry.target)));
+  request();
+}, { rootMargin: '25% 0px' });
+
+function on(element, update, reset) {
+  if (!element) return;
+  effects.set(element, { update, reset });
+  watcher.observe(element);
+}
+
+// Boxed elements drift a little against the scroll. The element's own offset is removed before measuring.
+document.querySelectorAll('[data-parallax]').forEach(element => {
+  const amount = Number(element.dataset.parallax) || 36;
+  let offset = 0;
+  on(element, (rect, vh) => {
+    const center = rect.top - offset + rect.height / 2;
+    offset = clamp((center - vh / 2) / (vh / 2 + rect.height / 2), -1, 1) * amount;
+    element.style.setProperty('--parallax', `${offset.toFixed(1)}px`);
+  }, () => { offset = 0; element.style.removeProperty('--parallax'); });
+});
+
+// Progress from the moment an element's top crosses `start` (of the viewport height)
+// to the moment its center reaches `end`, so scrubbed motion finishes where it's seen.
+document.querySelectorAll('[data-scrub]').forEach(element => {
+  const [start = .92, end = .5] = element.dataset.scrub.split(/\s+/).filter(Boolean).map(Number);
+  on(element, (rect, vh) => {
+    const progress = clamp((vh * start - rect.top) / (vh * (start - end) + rect.height / 2));
+    element.style.setProperty('--progress', progress.toFixed(4));
+  }, () => element.style.removeProperty('--progress'));
+});
+
+// A statement that brightens word by word as it's read.
+document.querySelectorAll('[data-words]').forEach(paragraph => {
+  const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  let index = 0;
+  nodes.forEach(node => {
+    const fragment = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (!part.trim()) return fragment.append(part);
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.style.setProperty('--i', index++);
+      word.textContent = part;
+      fragment.append(word);
+    });
+    node.replaceWith(fragment);
+  });
+  paragraph.style.setProperty('--count', index);
+});
+
+// The Filuma opening: the title lifts away, the sun rises, and morning comes while the story scrolls over it.
 const journey = document.querySelector('.hero-journey');
-const opening = document.querySelector('.hero-opening');
-const scene = journey?.querySelector('landscape-scene');
-const driftItems = new Set();
-const focusStage = document.querySelector('.focus-stage');
-const weaveStage = document.querySelector('.weave-story');
-const medsHero = document.querySelector('.meds-hero');
-const driftObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => entry.isIntersecting ? driftItems.add(entry.target) : driftItems.delete(entry.target));
-  requestFrame();
-}, { rootMargin: '100px' });
-document.querySelectorAll('[data-drift]').forEach(item => driftObserver.observe(item));
+if (journey) {
+  const scene = journey.querySelector('landscape-scene');
+  const opening = journey.querySelector('.hero-opening');
+  const pinned = journey.querySelector('.landscape-sticky');
+  let pinnedHeight = pinned.offsetHeight;
+  addEventListener('resize', () => { pinnedHeight = pinned.offsetHeight; });
+  on(journey, rect => {
+    const progress = clamp(-rect.top / pinnedHeight);
+    scene.style.setProperty('--day', smooth(progress / .78).toFixed(4));
+    scene.style.setProperty('--rise', smooth(progress / .95).toFixed(4));
+    opening.style.setProperty('--opening', (1 - smooth(progress / .34)).toFixed(4));
+    opening.style.setProperty('--opening-lift', `${(-smooth(progress / .5) * 56).toFixed(1)}px`);
+  }, () => {
+    ['--day', '--rise'].forEach(name => scene.style.removeProperty(name));
+    ['--opening', '--opening-lift'].forEach(name => opening.style.removeProperty(name));
+  });
+}
+
+// Smaller landscapes (the home page) let the sun climb a little as they pass.
+document.querySelectorAll('landscape-scene[data-rise]').forEach(scene => {
+  const amount = Number(scene.dataset.rise) || .3;
+  on(scene, (rect, vh) => {
+    scene.style.setProperty('--rise', (clamp((vh - rect.top) / (vh + rect.height)) * amount).toFixed(4));
+  }, () => scene.style.removeProperty('--rise'));
+});
+
 let frame = 0;
-function requestFrame() { if (!frame && !document.hidden) frame = requestAnimationFrame(update); }
-function update() {
+function request() {
+  if (!frame) frame = requestAnimationFrame(run);
+}
+function run() {
   frame = 0;
-  if (reduce.matches) {
-    scene?.style.removeProperty('--daylight');
-    scene?.style.removeProperty('--sun-rise');
-    opening?.style.removeProperty('--opening-opacity');
-    opening?.style.removeProperty('--opening-y');
-    driftItems.forEach(item => item.style.removeProperty('--drift'));
-    focusStage?.style.removeProperty('--focus-progress');
-    weaveStage?.style.removeProperty('--weave-progress');
-    return;
-  }
+  if (reduce.matches) return;
   const vh = innerHeight;
-  if (journey) {
-    const rect = journey.getBoundingClientRect();
-    const sceneHeight = journey.querySelector('.landscape-sticky').offsetHeight;
-    const progress = clamp(-rect.top / sceneHeight);
-    scene.style.setProperty('--daylight', smooth(progress / .72).toFixed(4));
-    scene.style.setProperty('--sun-rise', `${-sceneHeight * .28 * smooth(progress)}px`);
-    opening.style.setProperty('--opening-opacity', (1 - smooth(progress / .42)).toFixed(4));
-    opening.style.setProperty('--opening-y', `${-Math.min(progress, .5) * 65}px`);
-  }
-  driftItems.forEach(item => {
-    const rect = item.getBoundingClientRect();
-    const center = rect.top + rect.height / 2;
-    const amount = Number(item.dataset.drift) || 24;
-    item.style.setProperty('--drift', `${clamp((center - vh / 2) / vh, -1, 1) * amount}px`);
-  });
-  if (focusStage) {
-    const p = clamp((vh - focusStage.getBoundingClientRect().top) / (vh * .9));
-    focusStage.style.setProperty('--focus-progress', 1 - p);
-  }
-  if (weaveStage) {
-    const p = clamp((vh - weaveStage.getBoundingClientRect().top) / (vh * 1.1));
-    weaveStage.style.setProperty('--weave-progress', 1 - p);
-  }
-  if (medsHero) {
-    const progress = clamp(-medsHero.getBoundingClientRect().top / medsHero.offsetHeight);
-    medsHero.style.setProperty('--meds-turn', `${progress * 16}deg`);
-    medsHero.style.setProperty('--meds-lift', `${-progress * 80}px`);
-  }
+  const measured = [...active].map(element => [element, element.getBoundingClientRect()]);
+  measured.forEach(([element, rect]) => effects.get(element).update(rect, vh));
 }
-addEventListener('scroll', requestFrame, { passive: true });
-addEventListener('resize', requestFrame);
-reduce.addEventListener('change', requestFrame);
-document.addEventListener('visibilitychange', requestFrame);
-requestFrame();
 
-// Content starts visible. Only opt in to reveals after observation is available.
-const reveals = [...document.querySelectorAll('[data-reveal]')];
-const revealObserver = new IntersectionObserver(entries => {
+addEventListener('scroll', request, { passive: true });
+addEventListener('resize', request);
+reduce.addEventListener('change', () => {
+  if (reduce.matches) effects.forEach(effect => effect.reset?.());
+  request();
+});
+
+// Content is visible without JavaScript. Reveals opt in only once they can be observed.
+const reveal = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    reveal.unobserve(entry.target);
   });
-}, { threshold: .08 });
-reveals.forEach(item => revealObserver.observe(item));
-document.documentElement.classList.add('motion-ready');
-// Keyboard navigation never lands on an invisible, not-yet-revealed link.
-document.addEventListener('focusin', event => event.target.closest('[data-reveal]')?.classList.add('is-visible'));
-
-// One brief, continuous drawing. The thread's last loop becomes a scroll arrow.
-const thread = document.querySelector('.hero-thread');
-if (thread) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const make = (tag, attrs = {}) => {
-    const element = document.createElementNS(ns, tag);
-    Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
-    thread.append(element);
-    return element;
-  };
-  const halo = make('path', { class: 'thread-halo' });
-  const core = make('path', { class: 'thread-core' });
-  const arrow = make('path', { class: 'thread-core' });
-  const knots = [.14, .32, .51, .68].map(at => ({ at, circle: make('circle', { class: 'thread-knot', r: 0 }), ring: make('circle', { class: 'thread-knot-ring', r: 0 }) }));
-  const leader = make('circle', { class: 'thread-leader', r: 4 });
-  let length = 0;
-  let start;
-  let drawingFrame = 0;
-  let completed = false;
-  function layout() {
-    const { width: w, height: h } = thread.getBoundingClientRect();
-    thread.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const mobile = w < 640;
-    const baseline = mobile ? .64 : .61;
-    const d = `M-20 ${h * baseline} C${w * .13} ${h * (baseline + .12)} ${w * .29} ${h * (baseline - .06)} ${w * .44} ${h * (baseline + .04)} S${w * .72} ${h * (baseline - .04)} ${w * .87} ${h * (baseline + .01)} C${w * 1.03} ${h * (baseline + .06)} ${w * .87} ${h * .79} ${w * .68} ${h * .76} S${w * .38} ${h * .73} ${w * .44} ${h * .81} Q${w * .5} ${h * .855} ${w * .5} ${h * .875}`;
-    core.setAttribute('d', d); halo.setAttribute('d', d);
-    arrow.setAttribute('d', `M${w * .5 - 7} ${h * .875 - 7} L${w * .5} ${h * .875} L${w * .5 + 7} ${h * .875 - 7}`);
-    length = core.getTotalLength();
-    [halo, core].forEach(path => path.style.strokeDasharray = length);
-    knots.forEach(knot => {
-      const point = core.getPointAtLength(length * knot.at);
-      [knot.circle, knot.ring].forEach(dot => { dot.setAttribute('cx', point.x); dot.setAttribute('cy', point.y); });
-    });
-    if (completed || reduce.matches) paint(1);
-  }
-  function paint(progress) {
-    [halo, core].forEach(path => path.style.strokeDashoffset = length * (1 - progress));
-    arrow.style.opacity = clamp((progress - .97) / .03);
-    const point = core.getPointAtLength(length * progress);
-    leader.setAttribute('cx', point.x); leader.setAttribute('cy', point.y);
-    leader.style.opacity = progress < .98 ? '1' : String((1 - progress) / .02);
-    knots.forEach(knot => {
-      const local = clamp((progress - knot.at) / .065);
-      const settle = local === 1 ? 1 : 1 - Math.exp(-6 * local) * Math.cos(local * 8);
-      knot.circle.setAttribute('r', 3.4 * settle);
-      knot.ring.setAttribute('r', 4 + local * 11);
-      knot.ring.style.opacity = local > 0 && local < 1 ? String((1 - local) * .5) : '0';
-    });
-  }
-  function draw(now) {
-    drawingFrame = 0;
-    start ??= now;
-    const progress = clamp((now - start) / 2600);
-    // Almost linear while painting, decelerating only into the arrow.
-    paint(progress < .8 ? progress : .8 + .2 * (1 - (1 - (progress - .8) / .2) ** 2));
-    if (progress < 1 && !reduce.matches && !document.hidden) drawingFrame = requestAnimationFrame(draw);
-    else { paint(1); completed = true; }
-  }
-  layout();
-  if (reduce.matches || scrollY > 100) { paint(1); completed = true; }
-  else drawingFrame = requestAnimationFrame(draw);
-  addEventListener('resize', layout);
-  reduce.addEventListener('change', () => {
-    if (reduce.matches) { cancelAnimationFrame(drawingFrame); paint(1); completed = true; }
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(drawingFrame); paint(1); completed = true; }
-  });
-}
+}, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+document.addEventListener('focusin', event => event.target.closest?.('[data-reveal]')?.classList.add('is-visible'));
+root.classList.add('motion-ready');
+request();

@@ -1,86 +1,87 @@
-// Real screenshots, native scrolling, and a native dialog with ordinary links as fallback.
-const rail = document.querySelector('.screen-rail');
-const controls = document.querySelector('.tour-controls');
-const dialog = document.querySelector('.screenshot-dialog');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Real screenshots in a native scrolling rail, a light and dark switch, and a native dialog, with plain links as the fallback.
+const rail = document.querySelector('.gallery-rail');
+const controls = document.querySelector('.gallery-controls');
+const appearance = document.querySelector('.appearance');
+const viewer = document.querySelector('.viewer');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const links = [...document.querySelectorAll('[data-screenshot]')];
-let appearance = 'dark';
-let selectedImage = 0;
+const variant = (source, mode) => source.replace(/-1\.4(?:-light)?\.png$/, mode === 'light' ? '-1.4-light.png' : '-1.4.png');
+let mode = 'dark';
+let current = 0;
+let show = () => {};
 
 if (rail && controls) {
-  controls.hidden = false;
-  const updateControls = () => {
-    controls.querySelector('[data-tour-direction="-1"]').disabled = rail.scrollLeft <= 1;
-    controls.querySelector('[data-tour-direction="1"]').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  const [previous, next] = controls.querySelectorAll('[data-rail-step]');
+  const update = () => {
+    previous.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
   };
-  rail.addEventListener('scroll', updateControls, { passive: true });
-  window.addEventListener('resize', updateControls);
-  updateControls();
-  controls.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => {
-      rail.scrollBy({ left: Number(button.dataset.tourDirection) * rail.clientWidth * .8, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    });
-  });
+  [previous, next].forEach(button => button.addEventListener('click', () => {
+    const item = rail.querySelector('.gallery-item');
+    const stride = item.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
+    const count = Math.max(1, Math.floor(rail.clientWidth * .8 / stride));
+    rail.scrollBy({ left: Number(button.dataset.railStep) * stride * count, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }));
+  rail.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  controls.hidden = false;
+  update();
 }
 
-const appearanceControl = document.querySelector('.appearance-control');
-if (appearanceControl) {
-  appearanceControl.hidden = false;
-  appearanceControl.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => {
-      appearance = button.dataset.appearance;
-      appearanceControl.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      document.querySelectorAll('.filuma-page .screen-image, .screen-rail img').forEach(image => {
-        const source = image.getAttribute('src').replace(/-1\.4(?:-light)?\.png$/, appearance === 'light' ? '-1.4-light.png' : '-1.4.png');
-        image.src = source;
-        const link = image.closest('[data-screenshot]');
-        if (link) link.href = source;
-      });
-    });
-  });
+if (appearance) {
+  const buttons = [...appearance.querySelectorAll('[data-appearance]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    mode = button.dataset.appearance;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelectorAll('[data-appearance-image]').forEach(image => { image.src = variant(image.getAttribute('src'), mode); });
+    links.forEach(link => { link.href = variant(link.getAttribute('href'), mode); });
+    if (viewer?.open) show(current);
+  }));
+  appearance.hidden = false;
 }
 
-if (dialog && typeof dialog.showModal === 'function') {
-  const image = dialog.querySelector('img');
-  const title = dialog.querySelector('#screenshot-title');
-  const error = dialog.querySelector('.image-error');
-  const original = dialog.querySelector('.original-image');
-  const previous = dialog.querySelector('[data-image-direction="-1"]');
-  const next = dialog.querySelector('[data-image-direction="1"]');
-  function showImage(index) {
-    selectedImage = Math.max(0, Math.min(links.length - 1, index));
-    const link = links[selectedImage];
+if (viewer && typeof viewer.showModal === 'function') {
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  const error = viewer.querySelector('.viewer-error');
+  const original = viewer.querySelector('.viewer-original');
+  const count = viewer.querySelector('.viewer-count');
+  const [previous, next] = viewer.querySelectorAll('[data-image-step]');
+  show = index => {
+    current = Math.max(0, Math.min(links.length - 1, index));
+    const link = links[current];
     error.hidden = true;
     image.hidden = false;
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
     original.href = link.href;
-    title.textContent = `${link.dataset.screenshot} · ${appearance} appearance · Filuma 1.4`;
-    dialog.querySelector('#image-position').textContent = `${selectedImage + 1} / ${links.length}`;
-    previous.disabled = selectedImage === 0;
-    next.disabled = selectedImage === links.length - 1;
-  }
-  image.addEventListener('error', () => { error.hidden = false; image.hidden = true; });
-  image.addEventListener('load', () => { error.hidden = true; image.hidden = false; });
-  links.forEach((link, index) => {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      showImage(index);
-      dialog.showModal();
-    });
+    caption.textContent = link.dataset.screenshot;
+    count.textContent = `${current + 1} of ${links.length}`;
+    previous.disabled = current === 0;
+    next.disabled = current === links.length - 1;
+  };
+  image.addEventListener('error', () => {
+    error.hidden = false;
+    image.hidden = true;
   });
-  previous.addEventListener('click', () => showImage(selectedImage - 1));
-  next.addEventListener('click', () => showImage(selectedImage + 1));
-  dialog.addEventListener('keydown', event => {
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+    viewer.showModal();
+  }));
+  [previous, next].forEach(button => button.addEventListener('click', () => show(current + Number(button.dataset.imageStep))));
+  viewer.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    showImage(selectedImage + (event.key === 'ArrowLeft' ? -1 : 1));
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  // A click on the backdrop closes the viewer; clicks inside its own padding don't.
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const bounds = viewer.getBoundingClientRect();
+    const outside = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    if (outside) viewer.close();
   });
 }

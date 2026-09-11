@@ -3,59 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sparkbiscuit — Useful things. Room for living.</title>
+  <title>sparkbiscuit.me — Useful things. Room for living.</title>
   <meta name="description" content="Thoughtful iPhone and iPad apps by Nicholas Christoforakis. Filuma makes room for your work. Meds Ahead keeps medication supply in view.">
   <link rel="canonical" href="https://sparkbiscuit.me/">
-  <meta property="og:title" content="Sparkbiscuit — Useful things. Room for living.">
+  <meta property="og:title" content="sparkbiscuit.me — Useful things. Room for living.">
   <meta property="og:description" content="Meet Filuma and Meds Ahead. Thoughtful apps by Nicholas Christoforakis.">
   <meta property="og:image" content="https://sparkbiscuit.me/filuma/assets/hero-wide-1.4.png">
   <meta property="og:image:alt" content="Filuma. Work, with room to breathe. A glowing thread crosses a mountain sunset.">
   <meta property="og:url" content="https://sparkbiscuit.me/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2eb">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/studio.css">
-  <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/site.css">
   <script type="module" src="/motion.js"></script>
 </head>
-<body class="studio-page experience-page home-page">
+<body class="home-page">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <header class="home-intro shell">
-      <p class="studio-wordmark"><svg class="studio-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 0 2.6 8.8L24 12l-9.4 2.6L12 24l-3.2-9.4L0 12l8.8-3.2Z"/></svg>Sparkbiscuit</p>
+      <p class="site-lockup"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 0 2.6 8.8L24 12l-9.4 2.6L12 24l-3.2-9.4L0 12l8.8-3.2Z"/></svg>sparkbiscuit.me</p>
       <h1>Useful things.<br>Room for living.</h1>
       <p>Thoughtful apps for the day you already have. A little less to keep in your head. A little more room for everything else.</p>
     </header>
-    <section class="home-filuma shell" aria-labelledby="home-filuma-title">
-      <landscape-scene aria-hidden="true"><img class="landscape-fallback" src="/assets/landscape.svg" alt="" fetchpriority="high"></landscape-scene>
-      <div class="home-filuma-copy">
-        <p class="eyebrow">Filuma · iPhone &amp; iPad</p>
-        <h2 id="home-filuma-title">A place for the work.<br>Space for you.</h2>
-        <p>Give your tasks a little time. Filuma finds it around your day.</p>
-      </div>
-      <figure class="home-filuma-screen" data-drift="24"><img src="/assets/filuma-card-1.4.png" width="1320" height="2868" alt="Filuma Today, with the next task ready to begin" loading="lazy"></figure>
-      <div class="home-product-links"><a class="action" href="/filuma/">Discover Filuma <span aria-hidden="true">↗</span></a><a class="text-link" href="/filuma/#try-the-plan">Try a little what-if <span aria-hidden="true">↗</span></a></div>
+
+    <section class="home-apps shell" aria-label="Apps">
+      <article class="home-card filuma-card" data-parallax="20" aria-labelledby="home-filuma-title">
+        <landscape-scene data-rise=".35" aria-hidden="true"><img class="landscape-fallback" src="/assets/landscape.svg" alt=""></landscape-scene>
+        <div class="home-card-copy">
+          <p class="app-lockup"><span class="app-icon filuma-icon" aria-hidden="true"><svg viewBox="0 0 36 28"><path d="M2 20C9 20 7 5 14 5S18 23 25 22 27 10 34 8"/></svg></span>Filuma</p>
+          <h2 id="home-filuma-title">A place for the work.<br>Space for you.</h2>
+          <p>Give your tasks a little time. Filuma finds it around your day.</p>
+          <div class="actions"><a class="button button-light" href="/filuma/">Discover Filuma</a></div>
+        </div>
+        <img class="screen home-card-screen" data-parallax="-36" src="/assets/filuma-card-1.4.png" width="1320" height="2868" loading="lazy" alt="Filuma Today, with the next session ready to begin">
+      </article>
+
+      <article class="home-card meds-card" data-parallax="20" aria-labelledby="home-meds-title">
+        <div class="home-card-copy">
+          <p class="app-lockup"><span class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg></span>Meds Ahead</p>
+          <h2 id="home-meds-title">A little ahead.<br>A lot less to carry.</h2>
+          <p>Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.</p>
+          <div class="actions"><a class="button" href="/meds/">Discover Meds Ahead</a></div>
+        </div>
+        <div class="meds-card-art">
+          <svg class="supply-rings" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="rings-track" cx="100" cy="100" r="92"/>
+            <circle class="rings-arc rings-arc-cool" cx="100" cy="100" r="92" pathLength="100"/>
+            <circle class="rings-track rings-track-warm" cx="100" cy="100" r="70"/>
+            <circle class="rings-arc rings-arc-warm" cx="100" cy="100" r="70" pathLength="100"/>
+          </svg>
+          <img class="screen" data-parallax="-28" src="/meds/assets/supply.jpg" width="617" height="1340" loading="lazy" alt="Meds Ahead Supply, showing when each medication runs out">
+        </div>
+      </article>
     </section>
-    <section class="home-meds shell" aria-labelledby="home-meds-title">
-      <div class="home-meds-art" data-drift="32"><img src="/meds/assets/supply.jpg" width="479" height="1040" loading="lazy" alt="Meds Ahead showing medication counts and estimated run-out dates"></div>
-      <div class="product-copy" data-reveal>
-        <p class="eyebrow">Meds Ahead · iPhone</p>
-        <h2 id="home-meds-title">A little ahead.<br>A lot less to carry.</h2>
-        <p>Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.</p>
-        <div class="action-row"><a class="text-link" href="/meds/">Discover Meds Ahead <span aria-hidden="true">↗</span></a></div>
+
+    <section class="home-maker shell" aria-labelledby="maker-title">
+      <div data-reveal>
+        <h2 id="maker-title">Made with care.<br>By Nicholas Christoforakis.</h2>
+        <p>I make apps for the things that take up more room in our heads than they should. I hope something here makes your day a little easier.</p>
+        <a class="link" href="mailto:nick@christoforakis.com">Say hello</a>
       </div>
     </section>
-    <section class="shell" aria-labelledby="maker-title"><div class="maker-note" data-reveal>
-      <p class="eyebrow">Small software. Everyday things.</p>
-      <h2 id="maker-title">Made with care.<br>By Nicholas Christoforakis.</h2>
-      <p>I make apps for the things that take up more room in our heads than they should. Sparkbiscuit is their home. I hope something here makes your day a little easier.</p>
-      <a class="text-link" href="mailto:nick@christoforakis.com">Say hello <span aria-hidden="true">↗</span></a>
-    </div></section>
   </main>
-  <footer class="site-colophon"><div class="shell">
-    <div class="colophon-main"><p class="maker"><span>A small home for useful software</span>Sparkbiscuit</p><nav aria-label="Footer"><a href="/filuma/">Filuma</a><a href="/meds/">Meds Ahead</a><a href="/privacy/">Filuma privacy</a><a href="/meds/privacy/">Meds privacy</a></nav></div>
-    <div class="colophon-bottom"><p>Useful things. Room for living.</p><p>© 2026 Nicholas Christoforakis</p></div>
-  </div></footer>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <nav aria-label="Footer"><a href="/filuma/">Filuma</a><a href="/meds/">Meds Ahead</a><a href="/privacy/">Filuma privacy</a><a href="/meds/privacy/">Meds Ahead privacy</a></nav>
+      <p>sparkbiscuit.me · © 2026 Nicholas Christoforakis</p>
+    </div>
+  </footer>
 </body>
 </html>

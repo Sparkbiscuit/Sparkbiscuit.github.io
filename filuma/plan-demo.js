@@ -1,66 +1,176 @@
+// A bounded what-if: mark days busy or change the hours, and watch the sessions find their place.
 import { distributeHours } from './planning.mjs';
-const playground = document.querySelector('.plan-playground');
-if (playground) {
-  const range = playground.querySelector('#demo-effort');
-  const safe = playground.querySelector('#demo-safe');
-  const output = playground.querySelector('#demo-hours');
-  const result = playground.querySelector('#demo-result');
-  const week = playground.querySelector('#demo-week');
-  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const demo = document.querySelector('.plan-demo');
+if (demo) {
+  const NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DEFAULT_HOURS = 4;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const range = demo.querySelector('#plan-hours');
+  const output = demo.querySelector('#plan-hours-value');
+  const safe = demo.querySelector('#plan-safe');
+  const week = demo.querySelector('#plan-week');
+  const status = demo.querySelector('#plan-status');
+  const reset = demo.querySelector('#plan-reset');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const busy = new Set();
-  const buttons = names.map((name, day) => {
+  let demoRunning = false;
+  let timers = [];
+  let drawnPath = '';
+
+  const thread = document.createElementNS(svgNS, 'svg');
+  thread.classList.add('plan-thread');
+  thread.setAttribute('aria-hidden', 'true');
+  const strokes = ['plan-thread-glow', 'plan-thread-core'].map(className => {
+    const path = document.createElementNS(svgNS, 'path');
+    path.classList.add(className);
+    thread.append(path);
+    return path;
+  });
+  const due = document.createElement('span');
+  due.className = 'plan-due';
+  due.setAttribute('aria-hidden', 'true');
+
+  const days = NAMES.map((name, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'demo-day';
-    button.innerHTML = `<span class="day-name">${name.slice(0, 3)}</span><span class="day-thread" aria-hidden="true"><i></i><i></i></span><span class="day-load"></span><span class="day-state"></span>`;
+    button.className = 'day';
+    button.style.setProperty('--y', `${34 + Math.sin(index * .9) * 12}%`);
+    button.innerHTML = `<span class="day-name" aria-hidden="true">${name.slice(0, 3)}</span><span class="day-track" aria-hidden="true"><i></i><i></i></span><span class="day-note" aria-hidden="true"></span>`;
     button.addEventListener('click', () => {
-      busy.has(day) ? busy.delete(day) : busy.add(day);
-      render();
+      stopDemo();
+      toggle(index);
     });
-    week.append(button);
     return button;
   });
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 700 100');
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('demo-thread');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('vector-effect', 'non-scaling-stroke');
-  svg.append(path); week.prepend(svg);
-  function render() {
+  week.append(thread, ...days, due);
+
+  function toggle(index) {
+    if (busy.has(index)) busy.delete(index);
+    else busy.add(index);
+    render(true);
+  }
+
+  function render(weave = false) {
     const hours = Number(range.value);
     const plan = distributeHours(hours, [...busy], safe.checked);
     output.value = `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
-    const spread = plan.loads.filter(Boolean).length;
-    buttons.forEach((button, day) => {
-      const blocked = busy.has(day);
-      const load = plan.loads[day];
-      const inSafeZone = safe.checked && day === 6 && !blocked;
+    range.style.setProperty('--range-fill', `${((hours - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`);
+    range.setAttribute('aria-valuetext', output.value);
+
+    days.forEach((button, index) => {
+      const blocked = busy.has(index);
+      const load = plan.loads[index];
+      const safeDay = safe.checked && index === 6 && !blocked;
       button.setAttribute('aria-pressed', String(blocked));
-      button.setAttribute('aria-label', `${names[day]}: ${blocked ? 'busy' : load ? `${load} ${load === 1 ? 'hour' : 'hours'} planned` : inSafeZone ? 'Safe Zone' : 'free'}. ${blocked ? 'Make available' : 'Mark busy'}.`);
       button.dataset.load = load;
-      button.dataset.safe = inSafeZone;
-      button.style.setProperty('--knot-y', `${43 + Math.sin(day * .9) * 16}%`);
-      button.querySelector('.day-load').textContent = load ? `${load}h` : '—';
-      button.querySelector('.day-state').textContent = blocked ? 'Busy' : inSafeZone && !load ? 'Safe' : load ? 'Planned' : 'Free';
+      button.dataset.safe = String(safeDay);
+      button.querySelector('.day-note').textContent = blocked ? 'Busy' : load ? `${load}h` : safeDay ? 'Safe' : '';
+      const state = blocked ? 'busy' : load ? `${load} ${load === 1 ? 'hour' : 'hours'} planned` : safeDay ? 'Safe Zone, kept clear' : 'free';
+      button.setAttribute('aria-label', `${NAMES[index]}, ${state}`);
     });
-    const knots = plan.loads.map((load, day) => load ? [50 + day * 100, 43 + Math.sin(day * .9) * 16] : null).filter(Boolean);
-    path.setAttribute('d', knots.map(([x, y], index) => {
-      if (!index) return `M${x},${y}`;
-      const [px, py] = knots[index - 1];
-      const middle = (x + px) / 2;
-      return `C${middle},${py} ${middle},${y} ${x},${y}`;
-    }).join(' '));
-    const coverage = plan.shortfall ? `${plan.placed} of ${hours} ${hours === 1 ? 'hour fits' : 'hours fit'}. Make more time available for the remaining ${plan.shortfall} ${plan.shortfall === 1 ? 'hour' : 'hours'}.` : `${hours} ${hours === 1 ? 'hour' : 'hours'}, spread across ${spread} ${spread === 1 ? 'day' : 'days'}.`;
-    const margin = !plan.shortfall && safe.checked ? (plan.usedSafeZone ? ' The plan uses Sunday to fit the work before the deadline.' : ' Your one-day Safe Zone stays clear.') : '';
-    result.textContent = coverage + margin;
+
+    const last = plan.loads.findLastIndex(Boolean);
+    if (plan.shortfall) {
+      status.textContent = `${plan.shortfall} ${plan.shortfall === 1 ? 'hour doesn’t' : 'hours don’t'} fit this week.`;
+    } else if (safe.checked) {
+      status.textContent = plan.usedSafeZone ? 'Done Sunday, using the Safe Zone.' : `Done ${NAMES[last]}. Safe Zone clear.`;
+    } else {
+      status.textContent = `Done ${NAMES[last]}.`;
+    }
+    status.dataset.short = String(plan.shortfall > 0);
+
+    const changed = busy.size > 0 || hours !== DEFAULT_HOURS || !safe.checked;
+    reset.classList.toggle('is-shown', changed && !demoRunning);
+    requestAnimationFrame(() => drawThread(weave));
   }
-  range.addEventListener('input', render);
-  safe.addEventListener('change', render);
-  playground.querySelector('#demo-reset').addEventListener('click', () => {
-    busy.clear(); range.value = '4'; safe.checked = true; render();
+
+  // The thread runs from the week's edge through every session to the deadline, measured from the real layout.
+  function drawThread(weave) {
+    const box = week.getBoundingClientRect();
+    if (!box.width) return;
+    const centre = element => {
+      const rect = element.getBoundingClientRect();
+      return [rect.left + rect.width / 2 - box.left, rect.top + rect.height / 2 - box.top];
+    };
+    const points = [];
+    days.forEach(button => {
+      const knots = button.querySelectorAll('.day-track i');
+      for (let index = 0; index < Number(button.dataset.load); index++) points.push(centre(knots[index]));
+    });
+    const sunday = days[6].getBoundingClientRect();
+    const [, sundayY] = centre(days[6].querySelector('.day-track i'));
+    const end = [sunday.right - box.left, sundayY];
+    due.style.left = `${end[0]}px`;
+    due.style.top = `${end[1]}px`;
+    points.unshift([0, points[0]?.[1] ?? end[1]]);
+    points.push(end);
+    const d = points.map(([x, y], index) => {
+      if (!index) return `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      const [px, py] = points[index - 1];
+      const middle = ((px + x) / 2).toFixed(1);
+      return `C${middle} ${py.toFixed(1)} ${middle} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join('');
+
+    thread.setAttribute('viewBox', `0 0 ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+    if (d === drawnPath && !weave) return;
+    drawnPath = d;
+    strokes.forEach(path => path.setAttribute('d', d));
+    const length = strokes[1].getTotalLength();
+    thread.classList.remove('is-weaving');
+    strokes.forEach(path => {
+      path.style.strokeDasharray = `${length} ${length}`;
+      path.style.strokeDashoffset = weave && !reduce.matches ? length : 0;
+    });
+    if (!weave || reduce.matches) return;
+    thread.getBoundingClientRect();
+    thread.classList.add('is-weaving');
+    strokes.forEach(path => { path.style.strokeDashoffset = 0; });
+  }
+
+  function stopDemo() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    days.forEach(button => button.classList.remove('is-pressing'));
+    if (demoRunning) {
+      demoRunning = false;
+      render();
+    }
+  }
+
+  const press = index => {
+    days[index].classList.add('is-pressing');
+    timers.push(setTimeout(() => {
+      days[index].classList.remove('is-pressing');
+      toggle(index);
+    }, 200));
+  };
+
+  range.addEventListener('input', () => { stopDemo(); render(); });
+  safe.addEventListener('change', () => { stopDemo(); render(); });
+  reset.addEventListener('click', () => {
+    stopDemo();
+    busy.clear();
+    range.value = DEFAULT_HOURS;
+    safe.checked = true;
+    render(true);
   });
+  new ResizeObserver(() => drawThread(false)).observe(week);
+
+  demo.hidden = false;
   render();
-  playground.hidden = false;
+
+  // The first time the week comes into view, the thread weaves in and Wednesday shows how a busy day moves the plan.
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      watcher.disconnect();
+      demoRunning = true;
+      drawThread(true);
+      timers.push(setTimeout(() => press(2), 1500));
+      timers.push(setTimeout(() => press(2), 1500 + 2600));
+      timers.push(setTimeout(() => { demoRunning = false; render(); }, 1500 + 2600 + 400));
+    }, { threshold: .6 });
+    watcher.observe(demo);
+  }
 }

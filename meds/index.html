@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Meds Ahead — A little ahead. A lot less to carry.</title>
-  <meta name="description" content="A private iPhone medication supply manager by Nicholas Christoforakis. Today’s doses, on-device label scanning, and explainable refill forecasts.">
+  <meta name="description" content="A private iPhone medication supply manager by Nicholas Christoforakis. Today’s doses, on-device label scanning, and refill forecasts you can follow.">
   <link rel="canonical" href="https://sparkbiscuit.me/meds/">
   <meta property="og:title" content="Meds Ahead — A little ahead. A lot less to carry.">
   <meta property="og:description" content="Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.">
@@ -13,69 +13,134 @@
   <meta property="og:url" content="https://sparkbiscuit.me/meds/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f7f8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/studio.css">
-  <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/meds/supply-demo.css">
   <script type="module" src="/motion.js"></script>
   <script src="/meds/supply-demo.js" defer></script>
 </head>
-<body class="studio-page experience-page meds-page">
+<body class="meds-page">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <header class="meds-hero">
-      <div class="shell">
+      <div class="shell meds-hero-grid">
         <div class="meds-hero-copy">
-          <p class="meds-wordmark"><svg class="meds-symbol" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg>Meds Ahead</p>
+          <p class="app-lockup"><span class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg></span>Meds Ahead</p>
           <h1>A little ahead.<br>A lot less<br>to carry.</h1>
           <p class="lead">Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.</p>
-          <div class="action-row"><a class="action" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store <span aria-hidden="true">↗</span></a></div>
-          <p class="availability">Made for iPhone. No account needed.</p>
+          <div class="actions"><a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a></div>
         </div>
-        <div class="meds-hero-art"><span class="supply-orbit" aria-hidden="true"></span><span class="supply-orbit" aria-hidden="true"></span><span class="supply-orbit" aria-hidden="true"></span><img src="/meds/assets/supply.jpg" width="479" height="1040" alt="Meds Ahead supply view, showing what is in stock and what runs out next" fetchpriority="high"></div>
+        <div class="meds-hero-art" data-scrub=".16 -.25">
+          <svg class="supply-rings" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="rings-track" cx="100" cy="100" r="92"/>
+            <circle class="rings-arc rings-arc-cool" cx="100" cy="100" r="92" pathLength="100"/>
+            <circle class="rings-track rings-track-warm" cx="100" cy="100" r="70"/>
+            <circle class="rings-arc rings-arc-warm" cx="100" cy="100" r="70" pathLength="100"/>
+          </svg>
+          <img class="screen" src="/meds/assets/supply.jpg" width="617" height="1340" fetchpriority="high" alt="Meds Ahead Supply: one medication needs attention soon, and each one shows when it runs out">
+        </div>
       </div>
-      <a href="#less-to-remember" class="text-link meds-hero-scroll">A little more peace of mind <span aria-hidden="true">↓</span></a>
     </header>
-    <section class="meds-introduction shell" id="less-to-remember" aria-labelledby="less-title">
-      <div data-reveal><p class="eyebrow">Know what runs out next</p><h2 id="less-title">Keep the routine.<br>Lose the mental arithmetic.</h2></div>
-      <p>How much is left? When will it run out? Meds Ahead brings your counts, dose history, and estimated supply together, so the next refill is easier to see coming.</p>
+
+    <section class="meds-statement" aria-labelledby="statement-title">
+      <div class="shell statement" data-words data-scrub=".9 .4">
+        <h2 id="statement-title">Keep the routine. Lose the mental arithmetic.</h2>
+        <p>How much is left? When will it run out? Meds Ahead keeps your counts, doses, and supply together, so the next refill is easy to see coming.</p>
+      </div>
     </section>
-    <section class="supply-story" aria-labelledby="supply-title">
+
+    <section class="chapter chapter-supply" aria-labelledby="supply-title">
       <div class="shell">
-        <div class="planning-top" data-reveal><h2 id="supply-title">A forecast<br>you can follow.</h2><p>When you log a dose, add a refill, or correct your inventory, the estimate changes with it. The numbers have a reason. You can see it.</p></div>
-        <div class="supply-lab" hidden>
-          <div class="supply-lab-top"><div><span class="example-label">Try a simple supply example</span><h3>A little in reserve.</h3></div><div class="readout" aria-hidden="true"><strong id="supply-days">14</strong>days of supply</div></div>
-          <div class="supply-timeline" aria-hidden="true"></div>
-          <div class="supply-timeline-labels" aria-hidden="true"><span>Today</span><span>4 weeks ahead</span></div>
-          <label class="supply-slider" for="supply-count"><span>Tablets remaining <output id="supply-tablets" for="supply-count">28 tablets</output></span><input type="range" min="2" max="56" step="2" value="28" id="supply-count"></label>
-          <p id="supply-result" role="status" aria-live="polite">28 tablets ÷ 2 per day = 14 days of supply.</p>
-          <p>An example using a fixed schedule of two tablets per day. In the app, estimates use the inventory and schedule you enter. They don’t determine refill eligibility or recommend medication changes.</p>
+        <header class="chapter-head" data-reveal>
+          <h2 id="supply-title">A forecast<br>you can follow.</h2>
+          <p>Log a dose, add a refill, or correct a count, and the estimate moves with it. When supply runs low, Meds Ahead lets you know in time to act.<sup><a href="#note-supply" id="ref-supply" aria-label="Note 1">1</a></sup></p>
+        </header>
+        <div class="supply-demo" data-parallax="24" hidden>
+          <div class="supply-phone">
+            <div class="supply-banner" aria-hidden="true">
+              <span class="banner-icon"><svg viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg></span>
+              <span class="banner-text"><span class="banner-meta"><span>Meds Ahead</span><span>now</span></span><strong>Refill soon</strong><span>A medication is running low.</span></span>
+            </div>
+            <div class="supply-card">
+              <div class="supply-ring" aria-hidden="true"><svg viewBox="0 0 72 72"><circle class="supply-ring-track" cx="36" cy="36" r="30"/><circle class="supply-ring-fill" cx="36" cy="36" r="30" pathLength="100"/></svg><span id="supply-days">14</span></div>
+              <div class="supply-details">
+                <p class="supply-name">Example medication<span class="supply-alert" aria-hidden="true">!</span></p>
+                <p class="supply-forecast" id="supply-forecast">Runs out in about two weeks</p>
+                <p class="supply-count" id="supply-on-hand">28 tablets on hand</p>
+              </div>
+              <svg class="supply-chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+            </div>
+          </div>
+          <div class="supply-controls">
+            <svg class="supply-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="3.5" transform="rotate(45 12 12)"/></svg>
+            <label class="sr-only" for="supply-count">Tablets on hand, taken two a day</label>
+            <input class="supply-range" id="supply-count" type="range" min="0" max="60" step="2" value="28">
+            <svg class="supply-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="6" height="15" rx="3" transform="rotate(30 5.5 13.5)"/><rect x="9" y="3" width="6" height="15" rx="3"/><rect x="15.5" y="6" width="6" height="15" rx="3" transform="rotate(-30 18.5 13.5)"/></svg>
+          </div>
+          <div class="supply-actions"><button class="supply-refill" id="supply-refill" type="button">Add refill</button></div>
+          <p class="sr-only" id="supply-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
-    <section class="meds-detail shell" aria-label="Inside Meds Ahead">
-      <article class="story-pair">
-        <div class="story-copy" data-reveal><p class="eyebrow">Today, taken care of</p><h2>What’s due.<br>What you took.</h2><p>Your daily routine, gathered in one place. Log a taken or skipped dose and keep a clear record of the day.</p><p>Something to refer back to. One less thing to remember.</p></div>
-        <figure class="story-figure" data-drift="32"><div class="screen-stage"><img class="screen-image" src="/meds/assets/today.jpg" width="479" height="1040" loading="lazy" alt="Meds Ahead Today view, with scheduled doses and taken-dose records"></div><figcaption><span>Today</span><span>Your routine, in view.</span></figcaption></figure>
-      </article>
-      <article class="story-pair">
-        <figure class="story-figure" data-drift="32"><div class="screen-stage"><img class="screen-image" src="/meds/assets/medications.jpg" width="479" height="1040" loading="lazy" alt="Meds Ahead medication library, showing names, strengths, and schedules"></div><figcaption><span>Library</span><span>A list you can keep.</span></figcaption></figure>
-        <div class="story-copy" data-reveal><p class="eyebrow">From label to library</p><h2>Scan it.<br>Check it.<br>Keep it.</h2><p>Scan a medication label on your iPhone. Review the recognized details, make any corrections, then save.</p><p>Names, strengths, and schedules stay together. Nothing is saved until you confirm it.</p></div>
-      </article>
+
+    <section class="chapter" aria-labelledby="today-title">
+      <div class="shell split">
+        <div class="copy" data-reveal>
+          <h2 id="today-title">What’s due.<br>What you took.</h2>
+          <p>Your daily routine, gathered in one place. Log a dose as taken or skipped, and keep a clear record of the day. One less thing to remember.</p>
+        </div>
+        <figure class="tile device-tile" data-parallax="44">
+          <img class="screen" src="/meds/assets/today.jpg" width="617" height="1340" loading="lazy" alt="Meds Ahead Today: a routine with one dose taken, one due, and one upcoming">
+        </figure>
+      </div>
     </section>
-    <section class="meds-privacy" aria-labelledby="private-title"><div class="shell">
-      <div data-reveal><p class="eyebrow">Private from the start</p><h2 id="private-title">Your information.<br>Your iPhone.<br>Full stop.</h2></div>
-      <div><p>No account. No advertising. No tracking. Label recognition happens on your device, and your medication records stay there, too.</p><a class="text-link" href="/meds/privacy/">Read the privacy policy <span aria-hidden="true">↗</span></a></div>
-    </div></section>
-    <section class="meds-close shell" aria-labelledby="meds-close-title">
-      <h2 id="meds-close-title" data-reveal>Make room for<br>something else.</h2>
-      <div class="action-row"><a class="action" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store <span aria-hidden="true">↗</span></a><a class="text-link" href="/meds/support/">Get support <span aria-hidden="true">↗</span></a></div>
-      <p class="health-note">Meds Ahead is an organization tool, not a medical service. Confirm medication decisions with a pharmacist or clinician.</p>
+
+    <section class="chapter chapter-follow" aria-labelledby="library-title">
+      <div class="shell split">
+        <figure class="tile device-tile" data-parallax="44">
+          <img class="screen" src="/meds/assets/medications.jpg" width="617" height="1340" loading="lazy" alt="The Meds Ahead medication library, with names and strengths">
+        </figure>
+        <div class="copy" data-reveal>
+          <h2 id="library-title">Scan it.<br>Check it.<br>Keep it.</h2>
+          <p>Scan a medication label on your iPhone, review what it recognized, and correct anything before you save. Names, strengths, and schedules stay together, and nothing is saved until you confirm it.</p>
+        </div>
+      </div>
     </section>
+
+    <section class="chapter-stage" aria-labelledby="private-title">
+      <div class="stage meds-privacy">
+        <div class="shell split">
+          <h2 id="private-title" data-reveal>Your information.<br>Your iPhone.<br>Full stop.</h2>
+          <div class="copy">
+            <p>No account. No advertising. No tracking. Labels are read on your device, and your medication records stay there, too.</p>
+            <a class="link" href="/meds/privacy/">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-close" aria-labelledby="close-title">
+      <div class="shell" data-reveal>
+        <h2 id="close-title">Make room for<br>something else.</h2>
+        <p>Made for iPhone. No account needed.</p>
+        <div class="actions"><a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a><a class="link" href="/meds/support/">Support</a></div>
+      </div>
+    </section>
+
+    <aside class="footnotes shell" aria-label="Notes">
+      <ol>
+        <li id="note-supply">The example assumes two tablets a day and flags a week or less of supply. In the app, forecasts use the counts and schedules you enter. <a href="#ref-supply" aria-label="Back to the forecast">↩</a></li>
+      </ol>
+      <p>Meds Ahead is an organization tool, not a medical service. It doesn’t determine refill eligibility or recommend medication changes. Confirm medication decisions with a pharmacist or clinician.</p>
+    </aside>
   </main>
-  <footer class="site-colophon"><div class="shell">
-    <div class="colophon-main"><p class="maker"><span>Made with care by</span>Nicholas Christoforakis</p><nav aria-label="Footer"><a href="/">Sparkbiscuit</a><a href="/filuma/">Filuma</a><a href="/meds/privacy/">Privacy</a><a href="/meds/support/">Support ↗</a></nav></div>
-    <div class="colophon-bottom"><p>Meds Ahead. A little ahead.</p><p>© 2026 Nicholas Christoforakis</p></div>
-  </div></footer>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/filuma/">Filuma</a><a href="/meds/privacy/">Privacy</a><a href="/meds/support/">Support</a></nav>
+      <p>Made by Nicholas Christoforakis · © 2026</p>
+    </div>
+  </footer>
 </body>
 </html>

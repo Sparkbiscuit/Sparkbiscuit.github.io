@@ -2,64 +2,79 @@
 
 A static GitHub Pages site for apps by Nicholas Christoforakis.
 
-- `/` — Sparkbiscuit home
-- `/filuma/` — Filuma for iPhone and iPad
-- `/privacy/` — Filuma privacy policy (established App Store URL)
-- `/filuma/privacy/` — redirect to `/privacy/`
-- `/meds/` — Meds Ahead for iPhone
-- `/meds/privacy/` — Meds Ahead privacy policy
-- `/meds/support/` — Meds Ahead support
+- `/`: home
+- `/filuma/`: Filuma for iPhone and iPad
+- `/privacy/`: Filuma privacy policy (the established App Store URL)
+- `/filuma/privacy/`: redirect to `/privacy/`
+- `/meds/`: Meds Ahead for iPhone
+- `/meds/privacy/`: Meds Ahead privacy policy
+- `/meds/support/`: Meds Ahead support
 
 The repository name remains `Sparkbiscuit.github.io`; `CNAME` configures
 `sparkbiscuit.me`. No framework, build step, external font service, or animation
 library is needed to serve the site.
 
-## Design and motion
+## Structure
 
-`tokens.css` holds the palette and native typography. `experience.css` adds the
-current product presentation over the established base styles. `documents.css`
-provides the shared privacy and support reading layout.
+- `site.css` styles the home page, Filuma, and Meds Ahead: native type, soft
+  tonal tiles without outlines, and the hooks the motion script drives.
+- `documents.css` styles the privacy and support pages on its own.
+- `motion.js` is the one scroll engine. Each animation frame measures the
+  elements in view, then writes CSS variables, so scrolling only changes
+  `transform` and `opacity`.
+  - `data-parallax="n"` lets a boxed element drift up to `n` pixels against the scroll.
+  - `data-scrub="start end"` sets `--progress` from the moment the element's top
+    crosses `start` (a fraction of the viewport height) to the moment its center
+    reaches `end`, so scrubbed motion finishes where it is seen.
+  - `data-words` brightens a statement word by word. `data-reveal` fades content in once.
+- `landscape-art.mjs` draws the Filuma landscape as pure functions that return
+  SVG, composed for the exact width and height it is shown at. Phones get a
+  recomposed scene rather than a stretched one.
+- `landscape.js` defines `<landscape-scene>`. It mounts the dusk and morning
+  layers as images and exposes `--day` and `--rise` for the sunrise.
+- `filuma/thread.js` draws the opening thread:
+  - layered strokes for the glow and a leading light
+  - knots that settle with a small spring
+  - a loop that crosses itself, and an arrow grown from the tip in the same strokes
+- `filuma/plan-demo.js` and `filuma/planning.mjs` run the planning example.
+  `filuma/tour.js` runs the screenshot gallery, appearance switch, and viewer.
+- `meds/supply-demo.js` and `meds/supply-demo.css` run the supply example, modeled on
+  the app's Supply card and its low-supply warning.
 
-Filuma opens in an original vector landscape, with a 2.6-second luminous thread
-that resolves into a scroll arrow. Native sticky positioning holds the scenery
-while the introduction scrolls over it. Scroll position controls the separate
-sun, daylight, mist, and title layers. The scenery leaves with the introduction.
-Below it, product screens, a focus ring, and a field of woven threads respond to
-scrolling. `motion.js` coalesces scroll work into animation frames and observes
-screen elements before updating them. There is no scroll hijacking or autoplay
-carousel. The animation clock stops after the drawing finishes.
+## Motion and fallbacks
 
-`assets/landscape.svg` is reproducible with `python3 scripts/build-landscape.py`.
-`landscape.js` enhances the static artwork into independently styled layers.
-It keeps the image fallback if enhancement fails. Mobile has separately tuned
-ridge proportions. The artwork uses no generated raster assets.
+**The Filuma opening.** The page opens at dusk. The thread draws in about 2.4
+seconds and resolves into the scroll arrow. Scrolling then does four things:
 
-Product images are real screenshots. Filuma includes dark and light appearances,
-a native screenshot dialog, keyboard navigation, and focus restoration. The
-site describes the current app release, as confirmed by Nicholas.
+1. The title fades.
+2. The sun rises, and the sky warms through dawn into morning.
+3. The story rises onto the brightening sky. Heading and copy fade in on their
+   own positions, so neither is read against dark terrain.
+4. The landscape lifts away as a rounded sheet.
 
-Meds Ahead uses a cooler daylight palette and an interactive supply illustration.
-It takes a hypothetical tablet count and displays arithmetic for a fixed example
-schedule. It does not solicit, transmit, or store health information.
+**The interactive examples.** The Focus ring and Weave threads are scrubbed to
+finish while in view. The planning and supply examples each demonstrate
+themselves once, when they first come into view, and any interaction cancels
+the demonstration.
 
-## Accessibility and fallbacks
+**Reduced motion.** The opening appears finished, the content is static, and the
+story sits on paper.
 
-Reduced motion uses a static opening, removes sticky scene progression and
-spatial effects, and keeps all content and controls available. Content is visible
-before JavaScript runs. Without JavaScript, static artwork, app descriptions,
-screenshot links, App Store links, and legal/support routes remain available;
-interactive illustrations stay hidden. Controls have native keyboard behavior,
-visible focus, and text-based result announcements.
+**Without JavaScript.** The pages remain complete. `assets/landscape.svg` stands
+in for the live scene, screenshots are plain links, and the interactive examples
+stay hidden. Regenerate that image with `node scripts/build-landscape.mjs`.
 
 ## Local development
 
 Run `python3 -m http.server 8766 --bind 127.0.0.1` and open
 `http://127.0.0.1:8766/`.
 
-Run `node --test tests/planning.test.mjs` for the scheduling example's 2,560
-constraint combinations and boundary cases. Run `python3 scripts/check-site.py`
-for route, asset, metadata, and release-language checks.
+Run `node --test tests/planning.test.mjs` to check the scheduling example's 2,560
+constraint combinations and boundary cases.
 
-Visual checks cover 320, 375, 414, 768, and desktop widths, the opening and sunrise,
-planning shortfall and reset, supply arithmetic, dark/light screenshots, dialog
-arrow keys, Escape, and restored keyboard focus.
+Run `python3 scripts/check-site.py` to check routes, local references, headings,
+alt text, canonical URLs, and the copy rules:
+
+- the site is named `sparkbiscuit.me`
+- no helper captions
+- no eyebrow labels on the product pages
