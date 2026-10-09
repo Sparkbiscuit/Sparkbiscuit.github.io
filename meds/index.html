@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Meds Ahead — A little ahead. A lot less to carry.</title>
-  <meta name="description" content="A private iPhone medication supply manager by Nicholas Christoforakis. Today’s doses, on-device label scanning, and refill forecasts you can follow.">
+  <title>Meds Ahead — Know which medication runs out next</title>
+  <meta name="description" content="A free, private iPhone app for medication supply. Scan labels, log doses, and see when each medication runs out, and why. No account, no ads.">
+  <meta name="apple-itunes-app" content="app-id=6804540619">
   <link rel="canonical" href="https://sparkbiscuit.me/meds/">
-  <meta property="og:title" content="Meds Ahead — A little ahead. A lot less to carry.">
-  <meta property="og:description" content="Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.">
-  <meta property="og:image" content="https://sparkbiscuit.me/meds/assets/supply.jpg">
-  <meta property="og:image:alt" content="Meds Ahead medication supply forecast">
+  <meta property="og:site_name" content="sparkbiscuit.me">
+  <meta property="og:title" content="Meds Ahead — Know what runs out next.">
+  <meta property="og:description" content="A free, private iPhone app for medication supply. Scan labels, log doses, and see when each medication runs out, and why. No account, no ads.">
+  <meta property="og:image" content="https://sparkbiscuit.me/meds/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Meds Ahead app icon beside the line “Know what runs out next.” Free on iPhone, no account, no ads.">
   <meta property="og:url" content="https://sparkbiscuit.me/meds/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meds Ahead — Know what runs out next.">
+  <meta name="twitter:description" content="A free, private iPhone app for medication supply. Scan labels, log doses, and see when each medication runs out, and why.">
+  <meta name="twitter:image" content="https://sparkbiscuit.me/meds/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="The Meds Ahead app icon beside the line “Know what runs out next.”">
   <meta name="theme-color" content="#f3f7f8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
@@ -28,8 +36,21 @@
         <div class="meds-hero-copy">
           <p class="app-lockup"><span class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg></span>Meds Ahead</p>
           <h1>A little ahead.<br>A lot less<br>to carry.</h1>
-          <p class="lead">Today’s doses. The next refill. A clear view of your medication supply, kept privately on your iPhone.</p>
-          <div class="actions"><a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a></div>
+          <p class="lead">Know what runs out next, and why. Today’s doses, every refill, and a run-out date you can check, kept privately on your iPhone.</p>
+          <div class="actions">
+            <!-- App Store link. It works as is, with no campaign token.
+                 To count website installs on their own in App Analytics, generate a campaign link in
+                 App Store Connect (App Analytics > Campaigns) and swap this href for:
+                 https://apps.apple.com/app/apple-store/id6804540619?pt=PROVIDER_TOKEN&ct=site-hero&mt=8
+                 where PROVIDER_TOKEN is the pt value App Store Connect shows. -->
+            <a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a>
+          </div>
+          <ul class="meds-facts">
+            <li>Free</li>
+            <li>No account</li>
+            <li>No ads</li>
+            <li>iPhone</li>
+          </ul>
         </div>
         <div class="meds-hero-art" data-scrub=".46 .04 center">
           <svg class="supply-rings" viewBox="0 0 200 200" aria-hidden="true">
@@ -38,7 +59,7 @@
             <circle class="rings-track rings-track-warm" cx="100" cy="100" r="70"/>
             <circle class="rings-arc rings-arc-warm" cx="100" cy="100" r="70" pathLength="100"/>
           </svg>
-          <img class="screen" src="/meds/assets/supply.jpg" width="617" height="1340" fetchpriority="high" alt="Meds Ahead Supply: one medication needs attention soon, and each one shows when it runs out">
+          <img class="screen" src="/meds/assets/supply.jpg" width="617" height="1341" fetchpriority="high" alt="Meds Ahead Supply: one medication to act on soon, a course with enough to finish, and when each of the others runs out">
         </div>
       </div>
     </header>
@@ -53,14 +74,14 @@
     <section class="chapter chapter-supply" aria-labelledby="supply-title">
       <div class="shell">
         <header class="chapter-head" data-reveal>
-          <h2 id="supply-title">A forecast<br>you can follow.</h2>
-          <p>Log a dose, add a refill, or correct a count, and the estimate moves with it. When supply runs low, Meds Ahead lets you know in time to act.<sup><a href="#note-supply" id="ref-supply" aria-label="Note 1">1</a></sup></p>
+          <h2 id="supply-title">A forecast that<br>shows its math.</h2>
+          <p>Log a dose, add a refill, or correct a count, and the run-out date moves with it. Tap <strong>Why this date?</strong> to see how it was worked out: the last count, the refills since, the doses logged, and any it assumed were taken. When it can’t tell what’s left, it asks for a count instead of guessing.<sup><a href="#note-supply" id="ref-supply" aria-label="Note 1">1</a></sup></p>
         </header>
         <div class="supply-demo" data-parallax="24" hidden>
           <div class="supply-phone">
             <div class="supply-banner" aria-hidden="true">
               <span class="banner-icon"><svg viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="7" transform="rotate(35 16 16)"/><path d="m10 12 12 8"/></svg></span>
-              <span class="banner-text"><span class="banner-meta"><span>Meds Ahead</span><span>now</span></span><strong>Refill soon</strong><span>A medication is running low.</span></span>
+              <span class="banner-text"><span class="banner-meta"><span>Meds Ahead</span><span>now</span></span><strong>Supply reminder</strong><span>Open Meds Ahead to review a medication that may be running low.</span></span>
             </div>
             <div class="supply-card">
               <div class="supply-ring" aria-hidden="true"><svg viewBox="0 0 72 72"><circle class="supply-ring-track" cx="36" cy="36" r="30"/><circle class="supply-ring-fill" cx="36" cy="36" r="30" pathLength="100"/></svg><span id="supply-days">14</span></div>
@@ -70,6 +91,10 @@
                 <p class="supply-count" id="supply-on-hand">28 tablets on hand</p>
               </div>
               <svg class="supply-chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+            </div>
+            <div class="supply-why">
+              <p class="supply-why-title" id="supply-why-title">Why this date?</p>
+              <ol class="supply-why-lines" id="supply-why" aria-labelledby="supply-why-title"></ol>
             </div>
           </div>
           <div class="supply-controls">
@@ -88,23 +113,54 @@
       <div class="shell split">
         <div class="copy" data-reveal>
           <h2 id="today-title">What’s due.<br>What you took.</h2>
-          <p>Your daily routine, gathered in one place. Log a dose as taken or skipped, and keep a clear record of the day. One less thing to remember.</p>
+          <p>Your day’s doses, gathered in one place. Log each one as taken or skipped, and keep a clear record of the day. Doses due at the same time arrive as one reminder, and a supply reminder comes as many days before a medication runs out as you choose.</p>
         </div>
         <figure class="tile device-tile" data-parallax="44">
-          <img class="screen" src="/meds/assets/today.jpg" width="617" height="1340" loading="lazy" alt="Meds Ahead Today: a routine with one dose taken, one due, and one upcoming">
+          <img class="screen" src="/meds/assets/today.jpg" width="617" height="1341" loading="lazy" alt="Meds Ahead Today: the day’s routine with seven doses to go, each with Skip and Taken buttons">
         </figure>
       </div>
     </section>
 
-    <section class="chapter chapter-follow" aria-labelledby="library-title">
+    <section class="chapter chapter-follow" aria-labelledby="scan-title">
       <div class="shell split">
         <figure class="tile device-tile" data-parallax="44">
-          <img class="screen" src="/meds/assets/medications.jpg" width="617" height="1340" loading="lazy" alt="The Meds Ahead medication library, with names and strengths">
+          <img class="screen" src="/meds/assets/add.jpg" width="617" height="1341" loading="lazy" alt="Add a medication in Meds Ahead: Scan a Label, Enter Manually, or Import from Apple Health. Nothing is saved until you confirm it.">
         </figure>
         <div class="copy" data-reveal>
-          <h2 id="library-title">Scan it.<br>Check it.<br>Keep it.</h2>
-          <p>Scan a medication label on your iPhone, review what it recognized, and correct anything before you save. Names, strengths, and schedules stay together, and nothing is saved until you confirm it.</p>
+          <h2 id="scan-title">Scan it.<br>Check it.<br>Keep it.</h2>
+          <p>Scan a label or barcode, and Meds Ahead reads it on your iPhone. You review every field and fix anything it got wrong, and nothing is saved until you confirm it.</p>
+          <p>When a label prints its NDC, Meds Ahead looks it up in a copy of the FDA’s National Drug Code Directory that lives on your iPhone, and fills in the exact product only when the rest of the label agrees. Nothing is looked up online.<sup><a href="#note-ndc" id="ref-ndc" aria-label="Note 2">2</a></sup></p>
         </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-follow" aria-labelledby="home-title">
+      <div class="shell split">
+        <div class="copy" data-reveal>
+          <h2 id="home-title">Built for the<br>first days home.</h2>
+          <p>Home with a bag of new bottles? Scan one, confirm it, and the scanner opens for the next, with a list of what you’ve added so far. A second bottle of something you already track can go in as a refill instead of a second medication.</p>
+          <p><strong>Courses.</strong> Give a medication a last day, like an antibiotic. Its reminders stop after that day, and Supply says whether there’s enough to finish.</p>
+        </div>
+        <figure class="tile device-tile" data-parallax="44">
+          <img class="screen" src="/meds/assets/course.jpg" width="617" height="1341" loading="lazy" alt="An amoxicillin course in Meds Ahead: enough to finish the course on Oct 12, with 3 capsules left">
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter-follow" aria-labelledby="more-title">
+      <div class="shell">
+        <header class="chapter-head" data-reveal>
+          <h2 id="more-title">Also in<br>Meds Ahead.</h2>
+          <p>Every feature is free, and all of it stays on your iPhone.</p>
+        </header>
+        <ul class="meds-more">
+          <li><p><strong>A weekly count.</strong> At most once a week, Meds Ahead asks you to count the one medication whose run-out date most needs a count, in a reminder and on Today. You can turn it off in Settings.</p></li>
+          <li><p><strong>A second reminder.</strong> Turn on Remind Again If Not Logged for a follow-up 30 minutes after a dose that isn’t logged on this phone, worded to check first in case someone else gave it.</p></li>
+          <li><p><strong>Apple Health.</strong> On iOS 26 and later, bring over medications you already track in Health, each reviewed before it’s saved. Meds Ahead reads only the ones you choose and never writes to Health.</p></li>
+          <li><p><strong>Widgets.</strong> The next dose and what runs out next, on your Home Screen or Lock Screen. On the Home Screen, mark the next dose taken when one medication is due.</p></li>
+          <li><p><strong>A list for appointments.</strong> Print or share every medication on one list, with its NDC or RxNorm code when one is known.</p></li>
+          <li><p><strong>Trip Check.</strong> Pick the day you’ll be back, and see what runs out before then.</p></li>
+        </ul>
       </div>
     </section>
 
@@ -113,8 +169,51 @@
         <div class="shell split">
           <h2 id="private-title" data-reveal>Your information.<br>Your iPhone.<br>Full stop.</h2>
           <div class="copy">
-            <p>No account. No advertising. No tracking. Labels are read on your device, and your medication records stay there, too.</p>
+            <p>No account. No advertising. No tracking. Labels are read on your device, and your medication records stay there, too. The App Store privacy label reads Data Not Collected.</p>
             <a class="link" href="/meds/privacy/">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter meds-story" aria-labelledby="story-title">
+      <div class="shell" data-reveal>
+        <h2 id="story-title">Why it exists.</h2>
+        <p>I built Meds Ahead because my mother was managing more than a dozen medications and refills for my brother through his transplant care, and every app we tried was built around reminders rather than the question she actually needed answered: what runs out next?</p>
+      </div>
+    </section>
+
+    <section class="chapter chapter-follow meds-faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <h2 id="faq-title" data-reveal>Questions,<br>answered.</h2>
+        <div class="faq-list">
+          <div>
+            <h3>Is it really free?</h3>
+            <p>Yes. Every feature is included, with no subscription and nothing to unlock. An optional tip in Settings supports development and unlocks nothing.</p>
+          </div>
+          <div>
+            <h3>Where does my information go?</h3>
+            <p>It stays on your iPhone. There’s no account, no server, no analytics, and no advertising. Like your other apps’ data, your records are included in your own iPhone and iCloud backups, and never go to Meds Ahead. Anything else leaves only when you share it, like the medication list.</p>
+          </div>
+          <div>
+            <h3>Is there an Android version?</h3>
+            <p>Not today, and there’s no date for one. Meds Ahead is for iPhone, on iOS 18 or later.</p>
+          </div>
+          <div>
+            <h3>Does it give medical advice?</h3>
+            <p>No. Meds Ahead organizes what you enter and confirm. It doesn’t recommend or change doses, check for interactions, or decide when a prescription can be refilled. Follow your prescription label and your pharmacist’s or clinician’s instructions.</p>
+          </div>
+          <div>
+            <h3>Does it work with Apple Health?</h3>
+            <p>On iOS 26 and later. You choose which medications to share in Health’s own picker, and each one is reviewed before it’s saved, with the doses you logged in the last 30 days. After that, doses you log in Health come over when Meds Ahead opens. It only reads; nothing is written to Health.</p>
+          </div>
+          <div>
+            <h3>What languages is it in?</h3>
+            <p>English (U.S.) only. NDC identification uses the FDA’s U.S. directory, so it works for products sold in the U.S.; any medication can still be entered by hand.</p>
+          </div>
+          <div>
+            <h3>Can I keep track for more than one person?</h3>
+            <p>Yes. Give each medication a person, and Today, Supply, and the shared list group by person. There’s no syncing between phones, so it all lives on the iPhone you use.</p>
           </div>
         </div>
       </div>
@@ -123,14 +222,20 @@
     <section class="chapter chapter-close" aria-labelledby="close-title">
       <div class="shell" data-reveal>
         <h2 id="close-title">Make room for<br>something else.</h2>
-        <p>Made for iPhone. No account needed.</p>
-        <div class="actions"><a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a><a class="link" href="/meds/support/">Support</a></div>
+        <p>Free on iPhone, for iOS 18 and later. No account needed.</p>
+        <div class="actions">
+          <!-- App Store link. Works as is. For App Analytics, swap in the same campaign link as the
+               hero button with ct=site-close:
+               https://apps.apple.com/app/apple-store/id6804540619?pt=PROVIDER_TOKEN&ct=site-close&mt=8 -->
+          <a class="button" href="https://apps.apple.com/app/meds-ahead-supply-tracker/id6804540619">Get on the App Store</a><a class="link" href="/meds/support/">Support</a>
+        </div>
       </div>
     </section>
 
     <aside class="footnotes shell" aria-label="Notes">
       <ol>
-        <li id="note-supply">The example assumes two tablets a day and flags a week or less of supply. In the app, forecasts use the counts and schedules you enter. <a href="#ref-supply" aria-label="Back to the forecast">↩</a></li>
+        <li id="note-supply">The example assumes two tablets a day and Meds Ahead’s default warning, seven days before a medication runs out; you can choose anywhere from 1 to 30 days. In the app, forecasts use the counts and schedules you enter. <a href="#ref-supply" aria-label="Back to the forecast">↩</a></li>
+        <li id="note-ndc">The copy of the FDA’s NDC Directory in the current version is dated September 25, 2026 and lists 112,571 prescription and over-the-counter products. NDC identification covers products marketed in the U.S. <a href="#ref-ndc" aria-label="Back to scanning">↩</a></li>
       </ol>
       <p>Meds Ahead is an organization tool, not a medical service. It doesn’t determine refill eligibility or recommend medication changes. Confirm medication decisions with a pharmacist or clinician.</p>
     </aside>

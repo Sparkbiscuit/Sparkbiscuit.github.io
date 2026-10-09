@@ -43,7 +43,7 @@ library is needed to serve the site.
 - `filuma/plan-demo.js` and `filuma/planning.mjs` run the planning example.
   `filuma/tour.js` runs the screenshot gallery, appearance switch, and viewer.
 - `meds/supply-demo.js` and `meds/supply-demo.css` run the supply example, modeled on
-  the app's Supply card and its low-supply warning.
+  the app's Supply card, its low-supply reminder, and its "Why this date?" lines.
 
 ## Motion and fallbacks
 

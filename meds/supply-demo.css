@@ -4,6 +4,8 @@
   --supply-track: #e2eaf0;
   --supply-warn: #ec8633;
   --supply-warn-track: #fcebdc;
+  /* The warning orange, darkened for text so it reads at 4.5:1 on the white card. */
+  --supply-warn-ink: #a4520f;
   --supply-ink: #182127;
   --supply-muted: #78838b;
   margin-top: clamp(40px, 6vw, 72px);
@@ -61,9 +63,17 @@
 .supply-alert { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 8px; vertical-align: -3px; border-radius: 50%; background: var(--supply-warn); color: #fff; font-size: .75rem; font-weight: 800; line-height: 1; scale: 0; transition: scale .5s var(--spring); }
 .supply-demo.is-low .supply-alert { scale: 1; }
 .supply-forecast { margin-top: 2px; color: var(--supply-muted); font-size: 1rem; letter-spacing: -.01em; transition: color .3s ease; }
-.supply-demo.is-low .supply-forecast { color: var(--supply-warn); }
+.supply-demo.is-low .supply-forecast { color: var(--supply-warn-ink); }
 .supply-count { color: #a4acb2; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .supply-chevron { flex: none; width: 10px; height: 16px; fill: none; stroke: #bcc3c8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* "Why this date?", as the app's sheet lays it out: the amount first, so the column adds up by eye. */
+.supply-why { padding: 16px 20px 18px; border-radius: 26px; background: rgb(255 255 255 / .72); }
+.supply-why-title { color: var(--supply-muted); font-size: .8125rem; font-weight: 600; letter-spacing: -.005em; }
+/* Room for the refill line, so adding one never moves the slider under a finger. */
+.supply-why-lines { display: grid; align-content: start; gap: 2px; min-height: calc(5 * 1.45em + 8px); margin-top: 6px; padding: 0; list-style: none; color: var(--supply-ink); font-size: .9375rem; line-height: 1.45; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.supply-why-lines .is-total, .supply-why-lines .is-end { font-weight: 600; }
+.supply-why-lines .is-warn { color: var(--supply-warn-ink); }
 
 .supply-controls { display: flex; align-items: center; gap: 14px; width: min(100%, 400px); margin: 36px auto 0; }
 .supply-glyph { flex: none; width: 22px; height: 22px; fill: none; stroke: #7f8d96; stroke-width: 1.6; }
@@ -82,13 +92,14 @@
 .supply-refill {
   min-height: 48px; padding: 12px 24px;
   border-radius: 999px;
-  background: var(--supply-warn); color: #fff;
+  /* Darker than the ring's orange, so the white label reads at 4.5:1. */
+  background: #b45a15; color: #fff;
   font-size: 1rem; font-weight: 600; letter-spacing: -.01em;
   opacity: 0; scale: .9; visibility: hidden;
   transition: opacity .25s ease, scale .5s var(--spring), visibility 0s linear .25s, background-color .2s ease;
 }
 .supply-demo.is-low .supply-refill { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
-.supply-refill:hover { background: #dc7625; }
+.supply-refill:hover { background: var(--supply-warn-ink); }
 .supply-refill:active { scale: .96; }
 .supply-refill:focus-visible { outline: 3px solid var(--supply-warn); outline-offset: 3px; }
 
@@ -100,4 +111,6 @@
   .supply-alert { width: 18px; height: 18px; margin-left: 6px; font-size: .6875rem; }
   .supply-forecast { font-size: .9375rem; }
   .supply-count { font-size: .8125rem; }
+  .supply-why { padding: 14px 16px 16px; border-radius: 24px; }
+  .supply-why-lines { font-size: .875rem; }
 }
